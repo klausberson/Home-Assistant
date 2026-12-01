@@ -1,9 +1,9 @@
 blueprint:
-  name: Paulmann 501.40 (4-Gruppen Fernbedienung, je Gruppe konfigurierbar)
+  name: Paulmann 501.40 (4 Gruppen, je Gruppe gebündelt)
   description: >
-    4 Lichtgruppen zentral verknüpfen. Ein/Aus und Dimmen laufen fest;
-    Recall 1-7, hue_move, stop_move, Farbtemperatur-Aktionen und Farbe sind
-    je Lampengruppe (1-4) getrennt belegbar, inklusive Kelvin-Schiebereglern pro Gruppe.
+    4 Lichtgruppen gebündelt konfigurieren: Zuerst Gruppe 1 mit Licht,
+    Kelvin-Reglern und allen Aktionen, danach Gruppe 2, Gruppe 3 und Gruppe 4.
+    Ein/Aus und Dimmen laufen fest auf die jeweilige Gruppe.
   domain: automation
   input:
     mqtt_topic:
@@ -12,31 +12,6 @@ blueprint:
       default: zigbee2mqtt/Kinderzimmer Fernbedienung
       selector:
         text:
-    light_1:
-      name: Gruppe 1 Licht/Gruppe (Suffix _1)
-      default: []
-      selector:
-        entity:
-          domain: light
-    light_2:
-      name: Gruppe 2 Licht/Gruppe (Suffix _2)
-      default: []
-      selector:
-        entity:
-          domain: light
-    light_3:
-      name: Gruppe 3 Licht/Gruppe (Suffix _3)
-      default: []
-      selector:
-        entity:
-          domain: light
-    light_4:
-      name: Gruppe 4 Licht/Gruppe (Suffix _4)
-      default: []
-      selector:
-        entity:
-          domain: light
-
     dim_step_pct:
       name: Dimmschritt (%)
       default: 15
@@ -47,9 +22,17 @@ blueprint:
           unit_of_measurement: "%"
           mode: slider
 
-    # --- Farbtemperatur Schieberegler je Gruppe (Kelvin) ---
-    kelvin_warm_1:
-      name: Gruppe 1 – Farbtemperatur Warm (K)
+    # =========================================================================
+    # GRUPPE 1 (_1)
+    # =========================================================================
+    light_1:
+      name: "[Gruppe 1] Licht / Gruppe"
+      default: []
+      selector:
+        entity:
+          domain: light
+    g1_kelvin_warm:
+      name: "[Gruppe 1] Farbtemperatur Warm (K)"
       default: 2200
       selector:
         number:
@@ -58,9 +41,9 @@ blueprint:
           step: 50
           unit_of_measurement: "K"
           mode: slider
-    kelvin_cold_1:
-      name: Gruppe 1 – Farbtemperatur Kalt (K)
-      default: 4000
+    g1_kelvin_mid:
+      name: "[Gruppe 1] Farbtemperatur Neutral (K)"
+      default: 3000
       selector:
         number:
           min: 1700
@@ -68,8 +51,93 @@ blueprint:
           step: 50
           unit_of_measurement: "K"
           mode: slider
-    kelvin_warm_2:
-      name: Gruppe 2 – Farbtemperatur Warm (K)
+    g1_kelvin_cold:
+      name: "[Gruppe 1] Farbtemperatur Kalt (K)"
+      default: 4500
+      selector:
+        number:
+          min: 1700
+          max: 6500
+          step: 50
+          unit_of_measurement: "K"
+          mode: slider
+    g1_ct_step_up:
+      name: "[Gruppe 1] color_temperature_step_up_1"
+      default: []
+      selector:
+        action:
+    g1_ct_move:
+      name: "[Gruppe 1] color_temperature_move_1"
+      default: []
+      selector:
+        action:
+    g1_ct_step_down:
+      name: "[Gruppe 1] color_temperature_step_down_1"
+      default: []
+      selector:
+        action:
+    g1_hue_move:
+      name: "[Gruppe 1] hue_move_1"
+      default: []
+      selector:
+        action:
+    g1_stop_move:
+      name: "[Gruppe 1] stop_move_1 / stop_move_step_1"
+      default: []
+      selector:
+        action:
+    g1_color_set:
+      name: "[Gruppe 1] Farbe / Sättigung (move_to_hue_and_saturation_1 / move_to_saturation_1)"
+      default: []
+      selector:
+        action:
+    g1_recall_1:
+      name: "[Gruppe 1] Recall 1 (recall_1_1)"
+      default: []
+      selector:
+        action:
+    g1_recall_2:
+      name: "[Gruppe 1] Recall 2 (recall_2_1)"
+      default: []
+      selector:
+        action:
+    g1_recall_3:
+      name: "[Gruppe 1] Recall 3 (recall_3_1)"
+      default: []
+      selector:
+        action:
+    g1_recall_4:
+      name: "[Gruppe 1] Recall 4 (recall_4_1)"
+      default: []
+      selector:
+        action:
+    g1_recall_5:
+      name: "[Gruppe 1] Recall 5 (recall_5_1)"
+      default: []
+      selector:
+        action:
+    g1_recall_6:
+      name: "[Gruppe 1] Recall 6 (recall_6_1)"
+      default: []
+      selector:
+        action:
+    g1_recall_7:
+      name: "[Gruppe 1] Recall 7 (recall_7_1)"
+      default: []
+      selector:
+        action:
+
+    # =========================================================================
+    # GRUPPE 2 (_2)
+    # =========================================================================
+    light_2:
+      name: "[Gruppe 2] Licht / Gruppe"
+      default: []
+      selector:
+        entity:
+          domain: light
+    g2_kelvin_warm:
+      name: "[Gruppe 2] Farbtemperatur Warm (K)"
       default: 2200
       selector:
         number:
@@ -78,9 +146,9 @@ blueprint:
           step: 50
           unit_of_measurement: "K"
           mode: slider
-    kelvin_cold_2:
-      name: Gruppe 2 – Farbtemperatur Kalt (K)
-      default: 4000
+    g2_kelvin_mid:
+      name: "[Gruppe 2] Farbtemperatur Neutral (K)"
+      default: 3000
       selector:
         number:
           min: 1700
@@ -88,8 +156,93 @@ blueprint:
           step: 50
           unit_of_measurement: "K"
           mode: slider
-    kelvin_warm_3:
-      name: Gruppe 3 – Farbtemperatur Warm (K)
+    g2_kelvin_cold:
+      name: "[Gruppe 2] Farbtemperatur Kalt (K)"
+      default: 4500
+      selector:
+        number:
+          min: 1700
+          max: 6500
+          step: 50
+          unit_of_measurement: "K"
+          mode: slider
+    g2_ct_step_up:
+      name: "[Gruppe 2] color_temperature_step_up_2"
+      default: []
+      selector:
+        action:
+    g2_ct_move:
+      name: "[Gruppe 2] color_temperature_move_2"
+      default: []
+      selector:
+        action:
+    g2_ct_step_down:
+      name: "[Gruppe 2] color_temperature_step_down_2"
+      default: []
+      selector:
+        action:
+    g2_hue_move:
+      name: "[Gruppe 2] hue_move_2"
+      default: []
+      selector:
+        action:
+    g2_stop_move:
+      name: "[Gruppe 2] stop_move_2 / stop_move_step_2"
+      default: []
+      selector:
+        action:
+    g2_color_set:
+      name: "[Gruppe 2] Farbe / Sättigung (move_to_hue_and_saturation_2 / move_to_saturation_2)"
+      default: []
+      selector:
+        action:
+    g2_recall_1:
+      name: "[Gruppe 2] Recall 1 (recall_1_2)"
+      default: []
+      selector:
+        action:
+    g2_recall_2:
+      name: "[Gruppe 2] Recall 2 (recall_2_2)"
+      default: []
+      selector:
+        action:
+    g2_recall_3:
+      name: "[Gruppe 2] Recall 3 (recall_3_2)"
+      default: []
+      selector:
+        action:
+    g2_recall_4:
+      name: "[Gruppe 2] Recall 4 (recall_4_2)"
+      default: []
+      selector:
+        action:
+    g2_recall_5:
+      name: "[Gruppe 2] Recall 5 (recall_5_2)"
+      default: []
+      selector:
+        action:
+    g2_recall_6:
+      name: "[Gruppe 2] Recall 6 (recall_6_2)"
+      default: []
+      selector:
+        action:
+    g2_recall_7:
+      name: "[Gruppe 2] Recall 7 (recall_7_2)"
+      default: []
+      selector:
+        action:
+
+    # =========================================================================
+    # GRUPPE 3 (_3)
+    # =========================================================================
+    light_3:
+      name: "[Gruppe 3] Licht / Gruppe"
+      default: []
+      selector:
+        entity:
+          domain: light
+    g3_kelvin_warm:
+      name: "[Gruppe 3] Farbtemperatur Warm (K)"
       default: 2200
       selector:
         number:
@@ -98,9 +251,9 @@ blueprint:
           step: 50
           unit_of_measurement: "K"
           mode: slider
-    kelvin_cold_3:
-      name: Gruppe 3 – Farbtemperatur Kalt (K)
-      default: 4000
+    g3_kelvin_mid:
+      name: "[Gruppe 3] Farbtemperatur Neutral (K)"
+      default: 3000
       selector:
         number:
           min: 1700
@@ -108,8 +261,93 @@ blueprint:
           step: 50
           unit_of_measurement: "K"
           mode: slider
-    kelvin_warm_4:
-      name: Gruppe 4 – Farbtemperatur Warm (K)
+    g3_kelvin_cold:
+      name: "[Gruppe 3] Farbtemperatur Kalt (K)"
+      default: 4500
+      selector:
+        number:
+          min: 1700
+          max: 6500
+          step: 50
+          unit_of_measurement: "K"
+          mode: slider
+    g3_ct_step_up:
+      name: "[Gruppe 3] color_temperature_step_up_3"
+      default: []
+      selector:
+        action:
+    g3_ct_move:
+      name: "[Gruppe 3] color_temperature_move_3"
+      default: []
+      selector:
+        action:
+    g3_ct_step_down:
+      name: "[Gruppe 3] color_temperature_step_down_3"
+      default: []
+      selector:
+        action:
+    g3_hue_move:
+      name: "[Gruppe 3] hue_move_3"
+      default: []
+      selector:
+        action:
+    g3_stop_move:
+      name: "[Gruppe 3] stop_move_3 / stop_move_step_3"
+      default: []
+      selector:
+        action:
+    g3_color_set:
+      name: "[Gruppe 3] Farbe / Sättigung (move_to_hue_and_saturation_3 / move_to_saturation_3)"
+      default: []
+      selector:
+        action:
+    g3_recall_1:
+      name: "[Gruppe 3] Recall 1 (recall_1_3)"
+      default: []
+      selector:
+        action:
+    g3_recall_2:
+      name: "[Gruppe 3] Recall 2 (recall_2_3)"
+      default: []
+      selector:
+        action:
+    g3_recall_3:
+      name: "[Gruppe 3] Recall 3 (recall_3_3)"
+      default: []
+      selector:
+        action:
+    g3_recall_4:
+      name: "[Gruppe 3] Recall 4 (recall_4_3)"
+      default: []
+      selector:
+        action:
+    g3_recall_5:
+      name: "[Gruppe 3] Recall 5 (recall_5_3)"
+      default: []
+      selector:
+        action:
+    g3_recall_6:
+      name: "[Gruppe 3] Recall 6 (recall_6_3)"
+      default: []
+      selector:
+        action:
+    g3_recall_7:
+      name: "[Gruppe 3] Recall 7 (recall_7_3)"
+      default: []
+      selector:
+        action:
+
+    # =========================================================================
+    # GRUPPE 4 (_4)
+    # =========================================================================
+    light_4:
+      name: "[Gruppe 4] Licht / Gruppe"
+      default: []
+      selector:
+        entity:
+          domain: light
+    g4_kelvin_warm:
+      name: "[Gruppe 4] Farbtemperatur Warm (K)"
       default: 2200
       selector:
         number:
@@ -118,9 +356,9 @@ blueprint:
           step: 50
           unit_of_measurement: "K"
           mode: slider
-    kelvin_cold_4:
-      name: Gruppe 4 – Farbtemperatur Kalt (K)
-      default: 4000
+    g4_kelvin_mid:
+      name: "[Gruppe 4] Farbtemperatur Neutral (K)"
+      default: 3000
       selector:
         number:
           min: 1700
@@ -128,289 +366,78 @@ blueprint:
           step: 50
           unit_of_measurement: "K"
           mode: slider
-
-    # --- Recall 1 (4x pro Gruppe) ---
-    recall_1_g1:
-      name: Recall 1 – Gruppe 1
+    g4_kelvin_cold:
+      name: "[Gruppe 4] Farbtemperatur Kalt (K)"
+      default: 4500
+      selector:
+        number:
+          min: 1700
+          max: 6500
+          step: 50
+          unit_of_measurement: "K"
+          mode: slider
+    g4_ct_step_up:
+      name: "[Gruppe 4] color_temperature_step_up_4"
       default: []
       selector:
         action:
-    recall_1_g2:
-      name: Recall 1 – Gruppe 2
+    g4_ct_move:
+      name: "[Gruppe 4] color_temperature_move_4"
       default: []
       selector:
         action:
-    recall_1_g3:
-      name: Recall 1 – Gruppe 3
+    g4_ct_step_down:
+      name: "[Gruppe 4] color_temperature_step_down_4"
       default: []
       selector:
         action:
-    recall_1_g4:
-      name: Recall 1 – Gruppe 4
+    g4_hue_move:
+      name: "[Gruppe 4] hue_move_4"
       default: []
       selector:
         action:
-
-    # --- Recall 2 (4x pro Gruppe) ---
-    recall_2_g1:
-      name: Recall 2 – Gruppe 1
+    g4_stop_move:
+      name: "[Gruppe 4] stop_move_4 / stop_move_step_4"
       default: []
       selector:
         action:
-    recall_2_g2:
-      name: Recall 2 – Gruppe 2
+    g4_color_set:
+      name: "[Gruppe 4] Farbe / Sättigung (move_to_hue_and_saturation_4 / move_to_saturation_4)"
       default: []
       selector:
         action:
-    recall_2_g3:
-      name: Recall 2 – Gruppe 3
+    g4_recall_1:
+      name: "[Gruppe 4] Recall 1 (recall_1_4)"
       default: []
       selector:
         action:
-    recall_2_g4:
-      name: Recall 2 – Gruppe 4
+    g4_recall_2:
+      name: "[Gruppe 4] Recall 2 (recall_2_4)"
       default: []
       selector:
         action:
-
-    # --- Recall 3 (4x pro Gruppe) ---
-    recall_3_g1:
-      name: Recall 3 – Gruppe 1
+    g4_recall_3:
+      name: "[Gruppe 4] Recall 3 (recall_3_4)"
       default: []
       selector:
         action:
-    recall_3_g2:
-      name: Recall 3 – Gruppe 2
+    g4_recall_4:
+      name: "[Gruppe 4] Recall 4 (recall_4_4)"
       default: []
       selector:
         action:
-    recall_3_g3:
-      name: Recall 3 – Gruppe 3
+    g4_recall_5:
+      name: "[Gruppe 4] Recall 5 (recall_5_4)"
       default: []
       selector:
         action:
-    recall_3_g4:
-      name: Recall 3 – Gruppe 4
+    g4_recall_6:
+      name: "[Gruppe 4] Recall 6 (recall_6_4)"
       default: []
       selector:
         action:
-
-    # --- Recall 4 (4x pro Gruppe) ---
-    recall_4_g1:
-      name: Recall 4 – Gruppe 1
-      default: []
-      selector:
-        action:
-    recall_4_g2:
-      name: Recall 4 – Gruppe 2
-      default: []
-      selector:
-        action:
-    recall_4_g3:
-      name: Recall 4 – Gruppe 3
-      default: []
-      selector:
-        action:
-    recall_4_g4:
-      name: Recall 4 – Gruppe 4
-      default: []
-      selector:
-        action:
-
-    # --- Recall 5 (4x pro Gruppe) ---
-    recall_5_g1:
-      name: Recall 5 – Gruppe 1
-      default: []
-      selector:
-        action:
-    recall_5_g2:
-      name: Recall 5 – Gruppe 2
-      default: []
-      selector:
-        action:
-    recall_5_g3:
-      name: Recall 5 – Gruppe 3
-      default: []
-      selector:
-        action:
-    recall_5_g4:
-      name: Recall 5 – Gruppe 4
-      default: []
-      selector:
-        action:
-
-    # --- Recall 6 (4x pro Gruppe) ---
-    recall_6_g1:
-      name: Recall 6 – Gruppe 1
-      default: []
-      selector:
-        action:
-    recall_6_g2:
-      name: Recall 6 – Gruppe 2
-      default: []
-      selector:
-        action:
-    recall_6_g3:
-      name: Recall 6 – Gruppe 3
-      default: []
-      selector:
-        action:
-    recall_6_g4:
-      name: Recall 6 – Gruppe 4
-      default: []
-      selector:
-        action:
-
-    # --- Recall 7 (4x pro Gruppe) ---
-    recall_7_g1:
-      name: Recall 7 – Gruppe 1
-      default: []
-      selector:
-        action:
-    recall_7_g2:
-      name: Recall 7 – Gruppe 2
-      default: []
-      selector:
-        action:
-    recall_7_g3:
-      name: Recall 7 – Gruppe 3
-      default: []
-      selector:
-        action:
-    recall_7_g4:
-      name: Recall 7 – Gruppe 4
-      default: []
-      selector:
-        action:
-
-    # --- Hue Move (4x pro Gruppe) ---
-    hue_move_g1:
-      name: Hue Move – Gruppe 1
-      default: []
-      selector:
-        action:
-    hue_move_g2:
-      name: Hue Move – Gruppe 2
-      default: []
-      selector:
-        action:
-    hue_move_g3:
-      name: Hue Move – Gruppe 3
-      default: []
-      selector:
-        action:
-    hue_move_g4:
-      name: Hue Move – Gruppe 4
-      default: []
-      selector:
-        action:
-
-    # --- Stop Move (4x pro Gruppe) ---
-    stop_move_g1:
-      name: Stop Move – Gruppe 1
-      default: []
-      selector:
-        action:
-    stop_move_g2:
-      name: Stop Move – Gruppe 2
-      default: []
-      selector:
-        action:
-    stop_move_g3:
-      name: Stop Move – Gruppe 3
-      default: []
-      selector:
-        action:
-    stop_move_g4:
-      name: Stop Move – Gruppe 4
-      default: []
-      selector:
-        action:
-
-    # --- Farbtemperatur Step Up (4x pro Gruppe) ---
-    ct_step_up_g1:
-      name: Farbtemperatur Step Up – Gruppe 1
-      default: []
-      selector:
-        action:
-    ct_step_up_g2:
-      name: Farbtemperatur Step Up – Gruppe 2
-      default: []
-      selector:
-        action:
-    ct_step_up_g3:
-      name: Farbtemperatur Step Up – Gruppe 3
-      default: []
-      selector:
-        action:
-    ct_step_up_g4:
-      name: Farbtemperatur Step Up – Gruppe 4
-      default: []
-      selector:
-        action:
-
-    # --- Farbtemperatur Move (4x pro Gruppe) ---
-    ct_move_g1:
-      name: Farbtemperatur Move – Gruppe 1
-      default: []
-      selector:
-        action:
-    ct_move_g2:
-      name: Farbtemperatur Move – Gruppe 2
-      default: []
-      selector:
-        action:
-    ct_move_g3:
-      name: Farbtemperatur Move – Gruppe 3
-      default: []
-      selector:
-        action:
-    ct_move_g4:
-      name: Farbtemperatur Move – Gruppe 4
-      default: []
-      selector:
-        action:
-
-    # --- Farbtemperatur Step Down (4x pro Gruppe) ---
-    ct_step_down_g1:
-      name: Farbtemperatur Step Down – Gruppe 1
-      default: []
-      selector:
-        action:
-    ct_step_down_g2:
-      name: Farbtemperatur Step Down – Gruppe 2
-      default: []
-      selector:
-        action:
-    ct_step_down_g3:
-      name: Farbtemperatur Step Down – Gruppe 3
-      default: []
-      selector:
-        action:
-    ct_step_down_g4:
-      name: Farbtemperatur Step Down – Gruppe 4
-      default: []
-      selector:
-        action:
-
-    # --- Farbe / Sättigung setzen (4x pro Gruppe) ---
-    color_set_g1:
-      name: Farbe setzen – Gruppe 1
-      default: []
-      selector:
-        action:
-    color_set_g2:
-      name: Farbe setzen – Gruppe 2
-      default: []
-      selector:
-        action:
-    color_set_g3:
-      name: Farbe setzen – Gruppe 3
-      default: []
-      selector:
-        action:
-    color_set_g4:
-      name: Farbe setzen – Gruppe 4
+    g4_recall_7:
+      name: "[Gruppe 4] Recall 7 (recall_7_4)"
       default: []
       selector:
         action:
@@ -429,15 +456,6 @@ variables:
   l3: !input light_3
   l4: !input light_4
   dim_step_default: !input dim_step_pct
-
-  kw1: !input kelvin_warm_1
-  kc1: !input kelvin_cold_1
-  kw2: !input kelvin_warm_2
-  kc2: !input kelvin_cold_2
-  kw3: !input kelvin_warm_3
-  kc3: !input kelvin_cold_3
-  kw4: !input kelvin_warm_4
-  kc4: !input kelvin_cold_4
 
   payload: "{{ trigger.payload_json if trigger.payload_json is defined and trigger.payload_json is mapping else {} }}"
   raw_action: "{{ payload.get('action', '') | string }}"
@@ -471,28 +489,41 @@ variables:
 
   target_kelvin_warm: >-
     {% if gid == '1' %}
-      {{ kw1 | int(2200) }}
+      {{ (!input g1_kelvin_warm) | int(2200) }}
     {% elif gid == '2' %}
-      {{ kw2 | int(2200) }}
+      {{ (!input g2_kelvin_warm) | int(2200) }}
     {% elif gid == '3' %}
-      {{ kw3 | int(2200) }}
+      {{ (!input g3_kelvin_warm) | int(2200) }}
     {% elif gid == '4' %}
-      {{ kw4 | int(2200) }}
+      {{ (!input g4_kelvin_warm) | int(2200) }}
     {% else %}
-      2700
+      2200
+    {% endif %}
+
+  target_kelvin_mid: >-
+    {% if gid == '1' %}
+      {{ (!input g1_kelvin_mid) | int(3000) }}
+    {% elif gid == '2' %}
+      {{ (!input g2_kelvin_mid) | int(3000) }}
+    {% elif gid == '3' %}
+      {{ (!input g3_kelvin_mid) | int(3000) }}
+    {% elif gid == '4' %}
+      {{ (!input g4_kelvin_mid) | int(3000) }}
+    {% else %}
+      3000
     {% endif %}
 
   target_kelvin_cold: >-
     {% if gid == '1' %}
-      {{ kc1 | int(4000) }}
+      {{ (!input g1_kelvin_cold) | int(4500) }}
     {% elif gid == '2' %}
-      {{ kc2 | int(4000) }}
+      {{ (!input g2_kelvin_cold) | int(4500) }}
     {% elif gid == '3' %}
-      {{ kc3 | int(4000) }}
+      {{ (!input g3_kelvin_cold) | int(4500) }}
     {% elif gid == '4' %}
-      {{ kc4 | int(4000) }}
+      {{ (!input g4_kelvin_cold) | int(4500) }}
     {% else %}
-      4000
+      4500
     {% endif %}
 
 conditions:
@@ -504,6 +535,7 @@ conditions:
 
 actions:
   - choose:
+      # --- Feste Basis-Aktionen: Ein / Aus / Toggle / Dimmen ---
       - conditions:
           - condition: template
             value_template: "{{ clean_action == 'on' }}"
@@ -545,184 +577,131 @@ actions:
                 {% set step = step if step > 0 else 15 %}
                 {{ step if 'up' in clean_action else -step }}
 
+      # --- Nach Gruppe 1..4 gebündelte Ausführung ---
       - conditions:
           - condition: template
-            value_template: "{{ clean_action == 'recall_1' }}"
+            value_template: "{{ gid == '1' }}"
         sequence:
           - choose:
-              - conditions: ["{{ gid == '1' }}"]
-                sequence: !input recall_1_g1
-              - conditions: ["{{ gid == '2' }}"]
-                sequence: !input recall_1_g2
-              - conditions: ["{{ gid == '3' }}"]
-                sequence: !input recall_1_g3
-              - conditions: ["{{ gid == '4' }}"]
-                sequence: !input recall_1_g4
+              - conditions: ["{{ clean_action == 'color_temperature_step_up' }}"]
+                sequence: !input g1_ct_step_up
+              - conditions: ["{{ clean_action == 'color_temperature_move' }}"]
+                sequence: !input g1_ct_move
+              - conditions: ["{{ clean_action == 'color_temperature_step_down' }}"]
+                sequence: !input g1_ct_step_down
+              - conditions: ["{{ clean_action == 'hue_move' }}"]
+                sequence: !input g1_hue_move
+              - conditions: ["{{ clean_action in ['stop_move', 'stop_move_step'] }}"]
+                sequence: !input g1_stop_move
+              - conditions: ["{{ clean_action in ['move_to_hue_and_saturation', 'enhanced_move_to_hue_and_saturation', 'move_to_saturation'] }}"]
+                sequence: !input g1_color_set
+              - conditions: ["{{ clean_action == 'recall_1' }}"]
+                sequence: !input g1_recall_1
+              - conditions: ["{{ clean_action == 'recall_2' }}"]
+                sequence: !input g1_recall_2
+              - conditions: ["{{ clean_action == 'recall_3' }}"]
+                sequence: !input g1_recall_3
+              - conditions: ["{{ clean_action == 'recall_4' }}"]
+                sequence: !input g1_recall_4
+              - conditions: ["{{ clean_action == 'recall_5' }}"]
+                sequence: !input g1_recall_5
+              - conditions: ["{{ clean_action == 'recall_6' }}"]
+                sequence: !input g1_recall_6
+              - conditions: ["{{ clean_action == 'recall_7' }}"]
+                sequence: !input g1_recall_7
 
       - conditions:
           - condition: template
-            value_template: "{{ clean_action == 'recall_2' }}"
+            value_template: "{{ gid == '2' }}"
         sequence:
           - choose:
-              - conditions: ["{{ gid == '1' }}"]
-                sequence: !input recall_2_g1
-              - conditions: ["{{ gid == '2' }}"]
-                sequence: !input recall_2_g2
-              - conditions: ["{{ gid == '3' }}"]
-                sequence: !input recall_2_g3
-              - conditions: ["{{ gid == '4' }}"]
-                sequence: !input recall_2_g4
+              - conditions: ["{{ clean_action == 'color_temperature_step_up' }}"]
+                sequence: !input g2_ct_step_up
+              - conditions: ["{{ clean_action == 'color_temperature_move' }}"]
+                sequence: !input g2_ct_move
+              - conditions: ["{{ clean_action == 'color_temperature_step_down' }}"]
+                sequence: !input g2_ct_step_down
+              - conditions: ["{{ clean_action == 'hue_move' }}"]
+                sequence: !input g2_hue_move
+              - conditions: ["{{ clean_action in ['stop_move', 'stop_move_step'] }}"]
+                sequence: !input g2_stop_move
+              - conditions: ["{{ clean_action in ['move_to_hue_and_saturation', 'enhanced_move_to_hue_and_saturation', 'move_to_saturation'] }}"]
+                sequence: !input g2_color_set
+              - conditions: ["{{ clean_action == 'recall_1' }}"]
+                sequence: !input g2_recall_1
+              - conditions: ["{{ clean_action == 'recall_2' }}"]
+                sequence: !input g2_recall_2
+              - conditions: ["{{ clean_action == 'recall_3' }}"]
+                sequence: !input g2_recall_3
+              - conditions: ["{{ clean_action == 'recall_4' }}"]
+                sequence: !input g2_recall_4
+              - conditions: ["{{ clean_action == 'recall_5' }}"]
+                sequence: !input g2_recall_5
+              - conditions: ["{{ clean_action == 'recall_6' }}"]
+                sequence: !input g2_recall_6
+              - conditions: ["{{ clean_action == 'recall_7' }}"]
+                sequence: !input g2_recall_7
 
       - conditions:
           - condition: template
-            value_template: "{{ clean_action == 'recall_3' }}"
+            value_template: "{{ gid == '3' }}"
         sequence:
           - choose:
-              - conditions: ["{{ gid == '1' }}"]
-                sequence: !input recall_3_g1
-              - conditions: ["{{ gid == '2' }}"]
-                sequence: !input recall_3_g2
-              - conditions: ["{{ gid == '3' }}"]
-                sequence: !input recall_3_g3
-              - conditions: ["{{ gid == '4' }}"]
-                sequence: !input recall_3_g4
+              - conditions: ["{{ clean_action == 'color_temperature_step_up' }}"]
+                sequence: !input g3_ct_step_up
+              - conditions: ["{{ clean_action == 'color_temperature_move' }}"]
+                sequence: !input g3_ct_move
+              - conditions: ["{{ clean_action == 'color_temperature_step_down' }}"]
+                sequence: !input g3_ct_step_down
+              - conditions: ["{{ clean_action == 'hue_move' }}"]
+                sequence: !input g3_hue_move
+              - conditions: ["{{ clean_action in ['stop_move', 'stop_move_step'] }}"]
+                sequence: !input g3_stop_move
+              - conditions: ["{{ clean_action in ['move_to_hue_and_saturation', 'enhanced_move_to_hue_and_saturation', 'move_to_saturation'] }}"]
+                sequence: !input g3_color_set
+              - conditions: ["{{ clean_action == 'recall_1' }}"]
+                sequence: !input g3_recall_1
+              - conditions: ["{{ clean_action == 'recall_2' }}"]
+                sequence: !input g3_recall_2
+              - conditions: ["{{ clean_action == 'recall_3' }}"]
+                sequence: !input g3_recall_3
+              - conditions: ["{{ clean_action == 'recall_4' }}"]
+                sequence: !input g3_recall_4
+              - conditions: ["{{ clean_action == 'recall_5' }}"]
+                sequence: !input g3_recall_5
+              - conditions: ["{{ clean_action == 'recall_6' }}"]
+                sequence: !input g3_recall_6
+              - conditions: ["{{ clean_action == 'recall_7' }}"]
+                sequence: !input g3_recall_7
 
       - conditions:
           - condition: template
-            value_template: "{{ clean_action == 'recall_4' }}"
+            value_template: "{{ gid == '4' }}"
         sequence:
           - choose:
-              - conditions: ["{{ gid == '1' }}"]
-                sequence: !input recall_4_g1
-              - conditions: ["{{ gid == '2' }}"]
-                sequence: !input recall_4_g2
-              - conditions: ["{{ gid == '3' }}"]
-                sequence: !input recall_4_g3
-              - conditions: ["{{ gid == '4' }}"]
-                sequence: !input recall_4_g4
-
-      - conditions:
-          - condition: template
-            value_template: "{{ clean_action == 'recall_5' }}"
-        sequence:
-          - choose:
-              - conditions: ["{{ gid == '1' }}"]
-                sequence: !input recall_5_g1
-              - conditions: ["{{ gid == '2' }}"]
-                sequence: !input recall_5_g2
-              - conditions: ["{{ gid == '3' }}"]
-                sequence: !input recall_5_g3
-              - conditions: ["{{ gid == '4' }}"]
-                sequence: !input recall_5_g4
-
-      - conditions:
-          - condition: template
-            value_template: "{{ clean_action == 'recall_6' }}"
-        sequence:
-          - choose:
-              - conditions: ["{{ gid == '1' }}"]
-                sequence: !input recall_6_g1
-              - conditions: ["{{ gid == '2' }}"]
-                sequence: !input recall_6_g2
-              - conditions: ["{{ gid == '3' }}"]
-                sequence: !input recall_6_g3
-              - conditions: ["{{ gid == '4' }}"]
-                sequence: !input recall_6_g4
-
-      - conditions:
-          - condition: template
-            value_template: "{{ clean_action == 'recall_7' }}"
-        sequence:
-          - choose:
-              - conditions: ["{{ gid == '1' }}"]
-                sequence: !input recall_7_g1
-              - conditions: ["{{ gid == '2' }}"]
-                sequence: !input recall_7_g2
-              - conditions: ["{{ gid == '3' }}"]
-                sequence: !input recall_7_g3
-              - conditions: ["{{ gid == '4' }}"]
-                sequence: !input recall_7_g4
-
-      - conditions:
-          - condition: template
-            value_template: "{{ clean_action == 'hue_move' }}"
-        sequence:
-          - choose:
-              - conditions: ["{{ gid == '1' }}"]
-                sequence: !input hue_move_g1
-              - conditions: ["{{ gid == '2' }}"]
-                sequence: !input hue_move_g2
-              - conditions: ["{{ gid == '3' }}"]
-                sequence: !input hue_move_g3
-              - conditions: ["{{ gid == '4' }}"]
-                sequence: !input hue_move_g4
-
-      - conditions:
-          - condition: template
-            value_template: "{{ clean_action in ['stop_move', 'stop_move_step'] }}"
-        sequence:
-          - choose:
-              - conditions: ["{{ gid == '1' }}"]
-                sequence: !input stop_move_g1
-              - conditions: ["{{ gid == '2' }}"]
-                sequence: !input stop_move_g2
-              - conditions: ["{{ gid == '3' }}"]
-                sequence: !input stop_move_g3
-              - conditions: ["{{ gid == '4' }}"]
-                sequence: !input stop_move_g4
-
-      - conditions:
-          - condition: template
-            value_template: "{{ clean_action == 'color_temperature_step_up' }}"
-        sequence:
-          - choose:
-              - conditions: ["{{ gid == '1' }}"]
-                sequence: !input ct_step_up_g1
-              - conditions: ["{{ gid == '2' }}"]
-                sequence: !input ct_step_up_g2
-              - conditions: ["{{ gid == '3' }}"]
-                sequence: !input ct_step_up_g3
-              - conditions: ["{{ gid == '4' }}"]
-                sequence: !input ct_step_up_g4
-
-      - conditions:
-          - condition: template
-            value_template: "{{ clean_action in ['color_temperature_move', 'color_temperature_move_up', 'color_temperature_move_down'] }}"
-        sequence:
-          - choose:
-              - conditions: ["{{ gid == '1' }}"]
-                sequence: !input ct_move_g1
-              - conditions: ["{{ gid == '2' }}"]
-                sequence: !input ct_move_g2
-              - conditions: ["{{ gid == '3' }}"]
-                sequence: !input ct_move_g3
-              - conditions: ["{{ gid == '4' }}"]
-                sequence: !input ct_move_g4
-
-      - conditions:
-          - condition: template
-            value_template: "{{ clean_action == 'color_temperature_step_down' }}"
-        sequence:
-          - choose:
-              - conditions: ["{{ gid == '1' }}"]
-                sequence: !input ct_step_down_g1
-              - conditions: ["{{ gid == '2' }}"]
-                sequence: !input ct_step_down_g2
-              - conditions: ["{{ gid == '3' }}"]
-                sequence: !input ct_step_down_g3
-              - conditions: ["{{ gid == '4' }}"]
-                sequence: !input ct_step_down_g4
-
-      - conditions:
-          - condition: template
-            value_template: "{{ clean_action in ['move_to_hue_and_saturation', 'enhanced_move_to_hue_and_saturation', 'move_to_saturation'] }}"
-        sequence:
-          - choose:
-              - conditions: ["{{ gid == '1' }}"]
-                sequence: !input color_set_g1
-              - conditions: ["{{ gid == '2' }}"]
-                sequence: !input color_set_g2
-              - conditions: ["{{ gid == '3' }}"]
-                sequence: !input color_set_g3
-              - conditions: ["{{ gid == '4' }}"]
-                sequence: !input color_set_g4
+              - conditions: ["{{ clean_action == 'color_temperature_step_up' }}"]
+                sequence: !input g4_ct_step_up
+              - conditions: ["{{ clean_action == 'color_temperature_move' }}"]
+                sequence: !input g4_ct_move
+              - conditions: ["{{ clean_action == 'color_temperature_step_down' }}"]
+                sequence: !input g4_ct_step_down
+              - conditions: ["{{ clean_action == 'hue_move' }}"]
+                sequence: !input g4_hue_move
+              - conditions: ["{{ clean_action in ['stop_move', 'stop_move_step'] }}"]
+                sequence: !input g4_stop_move
+              - conditions: ["{{ clean_action in ['move_to_hue_and_saturation', 'enhanced_move_to_hue_and_saturation', 'move_to_saturation'] }}"]
+                sequence: !input g4_color_set
+              - conditions: ["{{ clean_action == 'recall_1' }}"]
+                sequence: !input g4_recall_1
+              - conditions: ["{{ clean_action == 'recall_2' }}"]
+                sequence: !input g4_recall_2
+              - conditions: ["{{ clean_action == 'recall_3' }}"]
+                sequence: !input g4_recall_3
+              - conditions: ["{{ clean_action == 'recall_4' }}"]
+                sequence: !input g4_recall_4
+              - conditions: ["{{ clean_action == 'recall_5' }}"]
+                sequence: !input g4_recall_5
+              - conditions: ["{{ clean_action == 'recall_6' }}"]
+                sequence: !input g4_recall_6
+              - conditions: ["{{ clean_action == 'recall_7' }}"]
+                sequence: !input g4_recall_7
