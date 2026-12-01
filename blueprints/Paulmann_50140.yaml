@@ -2,545 +2,570 @@ blueprint:
   name: Paulmann 501.40
   description: >
     Steuert Lichter bzw. Lichtgruppen in Abhängigkeit der Tasten der Paulmann 501.40 die per Zigbee2Mqtt eingebunden ist.
-    Version: 1.0.11
+    Version: 1.0.12
   domain: automation
+
+
   input:
+    # Remote MQTT Topic
     mqtt_topic:
-      name: Zigbee2MQTT Haupt-Topic
-      default: zigbee2mqtt/Kinderzimmer Fernbedienung
+      name: "Zigbee2MQTT Topic"
+      description: "Das MQTT-Topic der Fernbedienung in Zigbee2MQTT (z. B. zigbee2mqtt/Kinderzimmer Fernbedienung)."
+      default: "zigbee2mqtt/Paulmann 501.40"
       selector:
-        text:
-    dim_step_pct:
-      name: Dimmschritt (%)
-      default: 15
-      selector:
-        number:
-          min: 1
-          max: 100
-          unit_of_measurement: "%"
-          mode: slider
+        text: {}
 
-    taste_1_section:
-      name: Taste 1
-      collapsed: false
-      input:
-        light_1:
-          name: Auswahl Licht / Gruppe
-          default: []
-          selector:
-            entity:
-              domain: light
-        t1_warm:
-          name: Warm (K)
-          default: 2200
-          selector:
-            number:
-              min: 1700
-              max: 6500
-              step: 50
-              unit_of_measurement: "K"
-              mode: slider
-        t1_neutral:
-          name: Neutral (K)
-          default: 3000
-          selector:
-            number:
-              min: 1700
-              max: 6500
-              step: 50
-              unit_of_measurement: "K"
-              mode: slider
-        t1_cold:
-          name: Kalt (K)
-          default: 4500
-          selector:
-            number:
-              min: 1700
-              max: 6500
-              step: 50
-              unit_of_measurement: "K"
-              mode: slider
-        t1_s1:
-          name: S1
-          default: []
-          selector:
-            action:
-        t1_s2:
-          name: S2
-          default: []
-          selector:
-            action:
-        t1_s3:
-          name: S3
-          default: []
-          selector:
-            action:
-        t1_s4:
-          name: S4
-          default: []
-          selector:
-            action:
-        t1_s5:
-          name: S5
-          default: []
-          selector:
-            action:
-        t1_s6:
-          name: S6
-          default: []
-          selector:
-            action:
-        t1_s7:
-          name: S7
-          default: []
-          selector:
-            action:
-        t1_move:
-          name: Move
-          default: []
-          selector:
-            action:
-
-    taste_2_section:
-      name: Taste 2
+    # Definition of the actions
+    s1_section:
+      name: "Scene 1"
+      icon: mdi:numeric-1-box
       collapsed: true
       input:
-        light_2:
-          name: Auswahl Licht / Gruppe
+        sc1_power_off:
+          name: "⏻ Power - Off"
+          selector:
+            action: {}
           default: []
+
+        sc1_power_on:
+          name: "⏻ Power - On"
+          selector:
+            action: {}
+          default: []
+
+        sc1_brightness_lower:
+          name: "━ Lower brightness"
+          selector:
+            action: {}
+          default: []
+
+        sc1_brightness_higher:
+          name: "✚ Higher brightness"
+          selector:
+            action: {}
+          default: []
+
+        sc1_fire:
+          name: "🔥 Fire"
+          selector:
+            action: {}
+          default: []
+
+        sc1_skip:
+          name: "⏭️ Skip"
+          selector:
+            action: {}
+          default: []
+
+        sc1_snow:
+          name: "❄️ Snow"
+          selector:
+            action: {}
+          default: []
+
+        sc1_s1:
+          name: "🔘 S1"
+          selector:
+            action: {}
+          default: []
+
+        sc1_s2:
+          name: "🔘 S2"
+          selector:
+            action: {}
+          default: []
+
+        sc1_s3:
+          name: "🔘 S3"
+          selector:
+            action: {}
+          default: []
+
+        sc1_s4:
+          name: "🔘 S4"
+          selector:
+            action: {}
+          default: []
+
+        sc1_s5:
+          name: "🔘 S5"
+          selector:
+            action: {}
+          default: []
+
+        sc1_s6:
+          name: "🔘 S6"
+          selector:
+            action: {}
+          default: []
+
+        sc1_s7:
+          name: "🔘 S7"
+          selector:
+            action: {}
+          default: []
+
+        sc1_repeat:
+          name: "🔄 Repeat"
+          selector:
+            action: {}
+          default: []
+
+        sc1_color_wheel_button:
+          name: "◑ Color wheel - Button"
+          selector:
+            action: {}
+          default: []
+
+        sc1_color_wheel_light:
+          name: "💡 Color wheel - Light"
           selector:
             entity:
-              domain: light
-        t2_warm:
-          name: Warm (K)
-          default: 2200
-          selector:
-            number:
-              min: 1700
-              max: 6500
-              step: 50
-              unit_of_measurement: "K"
-              mode: slider
-        t2_neutral:
-          name: Neutral (K)
-          default: 3000
-          selector:
-            number:
-              min: 1700
-              max: 6500
-              step: 50
-              unit_of_measurement: "K"
-              mode: slider
-        t2_cold:
-          name: Kalt (K)
-          default: 4500
-          selector:
-            number:
-              min: 1700
-              max: 6500
-              step: 50
-              unit_of_measurement: "K"
-              mode: slider
-        t2_s1:
-          name: S1
+              filter:
+                - domain: light
           default: []
-          selector:
-            action:
-        t2_s2:
-          name: S2
-          default: []
-          selector:
-            action:
-        t2_s3:
-          name: S3
-          default: []
-          selector:
-            action:
-        t2_s4:
-          name: S4
-          default: []
-          selector:
-            action:
-        t2_s5:
-          name: S5
-          default: []
-          selector:
-            action:
-        t2_s6:
-          name: S6
-          default: []
-          selector:
-            action:
-        t2_s7:
-          name: S7
-          default: []
-          selector:
-            action:
-        t2_move:
-          name: Move
-          default: []
-          selector:
-            action:
 
-    taste_3_section:
-      name: Taste 3
+        sc1_color_wheel_saturation:
+          name: "🎚️ Color wheel - Saturation"
+          selector:
+            number:
+              min: 0
+              max: 100
+          default: 100
+
+        sc1_color_wheel_on_if_off:
+          name: "🧠 Color wheel - Turn on, if off"
+          selector:
+            boolean: {}
+          default: false
+
+    s2_section:
+      name: "Scene 2"
+      icon: mdi:numeric-2-box
       collapsed: true
       input:
-        light_3:
-          name: Auswahl Licht / Gruppe
+        sc2_power_off:
+          name: "⏻ Power - Off"
+          selector:
+            action: {}
           default: []
+
+        sc2_power_on:
+          name: "⏻ Power - On"
+          selector:
+            action: {}
+          default: []
+
+        sc2_brightness_lower:
+          name: "━ Lower brightness"
+          selector:
+            action: {}
+          default: []
+
+        sc2_brightness_higher:
+          name: "✚ Higher brightness"
+          selector:
+            action: {}
+          default: []
+
+        sc2_fire:
+          name: "🔥 Fire"
+          selector:
+            action: {}
+          default: []
+
+        sc2_skip:
+          name: "⏭️ Skip"
+          selector:
+            action: {}
+          default: []
+
+        sc2_snow:
+          name: "❄️ Snow"
+          selector:
+            action: {}
+          default: []
+
+        sc2_s1:
+          name: "🔘 S1"
+          selector:
+            action: {}
+          default: []
+
+        sc2_s2:
+          name: "🔘 S2"
+          selector:
+            action: {}
+          default: []
+
+        sc2_s3:
+          name: "🔘 S3"
+          selector:
+            action: {}
+          default: []
+
+        sc2_s4:
+          name: "🔘 S4"
+          selector:
+            action: {}
+          default: []
+
+        sc2_s5:
+          name: "🔘 S5"
+          selector:
+            action: {}
+          default: []
+
+        sc2_s6:
+          name: "🔘 S6"
+          selector:
+            action: {}
+          default: []
+
+        sc2_s7:
+          name: "🔘 S7"
+          selector:
+            action: {}
+          default: []
+
+        sc2_repeat:
+          name: "🔄 Repeat"
+          selector:
+            action: {}
+          default: []
+
+        sc2_color_wheel_button:
+          name: "◑ Color wheel - Button"
+          selector:
+            action: {}
+          default: []
+
+        sc2_color_wheel_light:
+          name: "💡 Color wheel - Light"
           selector:
             entity:
-              domain: light
-        t3_warm:
-          name: Warm (K)
-          default: 2200
-          selector:
-            number:
-              min: 1700
-              max: 6500
-              step: 50
-              unit_of_measurement: "K"
-              mode: slider
-        t3_neutral:
-          name: Neutral (K)
-          default: 3000
-          selector:
-            number:
-              min: 1700
-              max: 6500
-              step: 50
-              unit_of_measurement: "K"
-              mode: slider
-        t3_cold:
-          name: Kalt (K)
-          default: 4500
-          selector:
-            number:
-              min: 1700
-              max: 6500
-              step: 50
-              unit_of_measurement: "K"
-              mode: slider
-        t3_s1:
-          name: S1
+              filter:
+                - domain: light
           default: []
-          selector:
-            action:
-        t3_s2:
-          name: S2
-          default: []
-          selector:
-            action:
-        t3_s3:
-          name: S3
-          default: []
-          selector:
-            action:
-        t3_s4:
-          name: S4
-          default: []
-          selector:
-            action:
-        t3_s5:
-          name: S5
-          default: []
-          selector:
-            action:
-        t3_s6:
-          name: S6
-          default: []
-          selector:
-            action:
-        t3_s7:
-          name: S7
-          default: []
-          selector:
-            action:
-        t3_move:
-          name: Move
-          default: []
-          selector:
-            action:
 
-    taste_4_section:
-      name: Taste 4
+        sc2_color_wheel_saturation:
+          name: "🎚️ Color wheel - Saturation"
+          selector:
+            number:
+              min: 0
+              max: 100
+          default: 100
+
+        sc2_color_wheel_on_if_off:
+          name: "🧠 Color wheel - Turn on, if off"
+          selector:
+            boolean: {}
+          default: false
+
+    s3_section:
+      name: "Scene 3"
+      icon: mdi:numeric-3-box
       collapsed: true
       input:
-        light_4:
-          name: Auswahl Licht / Gruppe
+        sc3_power_off:
+          name: "⏻ Power - Off"
+          selector:
+            action: {}
           default: []
+
+        sc3_power_on:
+          name: "⏻ Power - On"
+          selector:
+            action: {}
+          default: []
+
+        sc3_brightness_lower:
+          name: "━ Lower brightness"
+          selector:
+            action: {}
+          default: []
+
+        sc3_brightness_higher:
+          name: "✚ Higher brightness"
+          selector:
+            action: {}
+          default: []
+
+        sc3_fire:
+          name: "🔥 Fire"
+          selector:
+            action: {}
+          default: []
+
+        sc3_skip:
+          name: "⏭️ Skip"
+          selector:
+            action: {}
+          default: []
+
+        sc3_snow:
+          name: "❄️ Snow"
+          selector:
+            action: {}
+          default: []
+
+        sc3_s1:
+          name: "🔘 S1"
+          selector:
+            action: {}
+          default: []
+
+        sc3_s2:
+          name: "🔘 S2"
+          selector:
+            action: {}
+          default: []
+
+        sc3_s3:
+          name: "🔘 S3"
+          selector:
+            action: {}
+          default: []
+
+        sc3_s4:
+          name: "🔘 S4"
+          selector:
+            action: {}
+          default: []
+
+        sc3_s5:
+          name: "🔘 S5"
+          selector:
+            action: {}
+          default: []
+
+        sc3_s6:
+          name: "🔘 S6"
+          selector:
+            action: {}
+          default: []
+
+        sc3_s7:
+          name: "🔘 S7"
+          selector:
+            action: {}
+          default: []
+
+        sc3_repeat:
+          name: "🔄 Repeat"
+          selector:
+            action: {}
+          default: []
+
+        sc3_color_wheel_button:
+          name: "◑ Color wheel - Button"
+          selector:
+            action: {}
+          default: []
+
+        sc3_color_wheel_light:
+          name: "💡 Color wheel - Light"
           selector:
             entity:
-              domain: light
-        t4_warm:
-          name: Warm (K)
-          default: 2200
-          selector:
-            number:
-              min: 1700
-              max: 6500
-              step: 50
-              unit_of_measurement: "K"
-              mode: slider
-        t4_neutral:
-          name: Neutral (K)
-          default: 3000
-          selector:
-            number:
-              min: 1700
-              max: 6500
-              step: 50
-              unit_of_measurement: "K"
-              mode: slider
-        t4_cold:
-          name: Kalt (K)
-          default: 4500
-          selector:
-            number:
-              min: 1700
-              max: 6500
-              step: 50
-              unit_of_measurement: "K"
-              mode: slider
-        t4_s1:
-          name: S1
+              filter:
+                - domain: light
           default: []
-          selector:
-            action:
-        t4_s2:
-          name: S2
-          default: []
-          selector:
-            action:
-        t4_s3:
-          name: S3
-          default: []
-          selector:
-            action:
-        t4_s4:
-          name: S4
-          default: []
-          selector:
-            action:
-        t4_s5:
-          name: S5
-          default: []
-          selector:
-            action:
-        t4_s6:
-          name: S6
-          default: []
-          selector:
-            action:
-        t4_s7:
-          name: S7
-          default: []
-          selector:
-            action:
-        t4_move:
-          name: Move
-          default: []
-          selector:
-            action:
 
-mode: queued
+        sc3_color_wheel_saturation:
+          name: "🎚️ Color wheel - Saturation"
+          selector:
+            number:
+              min: 0
+              max: 100
+          default: 100
+
+        sc3_color_wheel_on_if_off:
+          name: "🧠 Color wheel - Turn on, if off"
+          selector:
+            boolean: {}
+          default: false
+
+    s4_section:
+      name: "Scene 4"
+      icon: mdi:numeric-4-box
+      collapsed: true
+      input:
+        sc4_power_off:
+          name: "⏻ Power - Off"
+          selector:
+            action: {}
+          default: []
+
+        sc4_power_on:
+          name: "⏻ Power - On"
+          selector:
+            action: {}
+          default: []
+
+        sc4_brightness_lower:
+          name: "━ Lower brightness"
+          selector:
+            action: {}
+          default: []
+
+        sc4_brightness_higher:
+          name: "✚ Higher brightness"
+          selector:
+            action: {}
+          default: []
+
+        sc4_fire:
+          name: "🔥 Fire"
+          selector:
+            action: {}
+          default: []
+
+        sc4_skip:
+          name: "⏭️ Skip"
+          selector:
+            action: {}
+          default: []
+
+        sc4_snow:
+          name: "❄️ Snow"
+          selector:
+            action: {}
+          default: []
+
+        sc4_s1:
+          name: "🔘 S1"
+          selector:
+            action: {}
+          default: []
+
+        sc4_s2:
+          name: "🔘 S2"
+          selector:
+            action: {}
+          default: []
+
+        sc4_s3:
+          name: "🔘 S3"
+          selector:
+            action: {}
+          default: []
+
+        sc4_s4:
+          name: "🔘 S4"
+          selector:
+            action: {}
+          default: []
+
+        sc4_s5:
+          name: "🔘 S5"
+          selector:
+            action: {}
+          default: []
+
+        sc4_s6:
+          name: "🔘 S6"
+          selector:
+            action: {}
+          default: []
+
+        sc4_s7:
+          name: "🔘 S7"
+          selector:
+            action: {}
+          default: []
+
+        sc4_repeat:
+          name: "🔄 Repeat"
+          selector:
+            action: {}
+          default: []
+
+        sc4_color_wheel_button:
+          name: "◑ Color wheel - Button"
+          selector:
+            action: {}
+          default: []
+
+        sc4_color_wheel_light:
+          name: "💡 Color wheel - Light"
+          selector:
+            entity:
+              filter:
+                - domain: light
+          default: []
+
+        sc4_color_wheel_saturation:
+          name: "🎚️ Color wheel - Saturation"
+          selector:
+            number:
+              min: 0
+              max: 100
+          default: 100
+
+        sc4_color_wheel_on_if_off:
+          name: "🧠 Color wheel - Turn on, if off"
+          selector:
+            boolean: {}
+          default: false
+
+mode: parallel
 max: 10
 
-triggers:
-  - trigger: mqtt
+trigger:
+  - platform: mqtt
     topic: !input mqtt_topic
 
 variables:
-  l1_raw: !input light_1
-  l2_raw: !input light_2
-  l3_raw: !input light_3
-  l4_raw: !input light_4
-
-  w1: !input t1_warm
-  n1: !input t1_neutral
-  c1: !input t1_cold
-  w2: !input t2_warm
-  n2: !input t2_neutral
-  c2: !input t2_cold
-  w3: !input t3_warm
-  n3: !input t3_neutral
-  c3: !input t3_cold
-  w4: !input t4_warm
-  n4: !input t4_neutral
-  c4: !input t4_cold
-
-  dim_step_default: !input dim_step_pct
   raw_msg: "{{ trigger.payload | default('') | string | trim }}"
   payload: "{{ raw_msg | from_json if raw_msg.startswith('{') else (trigger.payload_json if trigger.payload_json is defined and trigger.payload_json is mapping else {}) }}"
-  raw_action: "{{ payload.get('action', '') | string | trim }}"
-  gid: >-
-    {% if raw_action.endswith('_1') %}1
-    {% elif raw_action.endswith('_2') %}2
-    {% elif raw_action.endswith('_3') %}3
-    {% elif raw_action.endswith('_4') %}4
-    {% else %}none{% endif %}
-  clean_action: "{{ raw_action | regex_replace('_[1-4]$', '') }}"
+  cmd: "{{ payload.get('action', '') | string | trim }}"
 
-  target_light: >-
-    {% set chosen = l1_raw if gid == '1' else (l2_raw if gid == '2' else (l3_raw if gid == '3' else (l4_raw if gid == '4' else ''))) %}
-    {% if chosen is string %}
-      {{ chosen }}
-    {% elif chosen is sequence and (chosen | length > 0) %}
-      {{ chosen[0] }}
-    {% else %}
-      none
-    {% endif %}
-
-  target_kelvin: >-
-    {% if clean_action == 'color_temperature_step_up' %}
-      {% if gid == '1' %}{{ w1 | int(2200) }}
-      {% elif gid == '2' %}{{ w2 | int(2200) }}
-      {% elif gid == '3' %}{{ w3 | int(2200) }}
-      {% elif gid == '4' %}{{ w4 | int(2200) }}
-      {% else %}2200{% endif %}
-    {% elif clean_action == 'color_temperature_move' %}
-      {% if gid == '1' %}{{ n1 | int(3000) }}
-      {% elif gid == '2' %}{{ n2 | int(3000) }}
-      {% elif gid == '3' %}{{ n3 | int(3000) }}
-      {% elif gid == '4' %}{{ n4 | int(3000) }}
-      {% else %}3000{% endif %}
-    {% elif clean_action == 'color_temperature_step_down' %}
-      {% if gid == '1' %}{{ c1 | int(4500) }}
-      {% elif gid == '2' %}{{ c2 | int(4500) }}
-      {% elif gid == '3' %}{{ c3 | int(4500) }}
-      {% elif gid == '4' %}{{ c4 | int(4500) }}
-      {% else %}4500{% endif %}
-    {% else %}
-      3000
-    {% endif %}
-
-conditions:
+condition:
   - condition: template
-    value_template: >-
-      {{ clean_action != ''
-         and (gid | string) in ['1', '2', '3', '4']
-         and (target_light | string) not in ['', 'none', '[]', 'None'] }}
+    value_template: "{{ cmd != '' }}"
 
-actions:
+action:
   - choose:
-      - conditions: ["{{ clean_action == 'on' }}"]
-        sequence:
-          - action: light.turn_on
-            target:
-              entity_id: "{{ target_light }}"
+      # ================= SCENE 1 =================
+      - conditions:
+          - condition: template
+            value_template: '{{ cmd == "off_1" }}'
+        sequence: !input "sc1_power_off"
 
-      - conditions: ["{{ clean_action == 'off' }}"]
-        sequence:
-          - action: light.turn_off
-            target:
-              entity_id: "{{ target_light }}"
+      - conditions:
+          - condition: template
+            value_template: '{{ cmd == "on_1" }}'
+        sequence: !input "sc1_power_on"
 
-      - conditions: ["{{ clean_action == 'toggle' }}"]
-        sequence:
-          - action: light.toggle
-            target:
-              entity_id: "{{ target_light }}"
+      - conditions:
+          - condition: template
+            value_template: '{{ cmd in ["brightness_step_down_1", "brightness_move_down_1"] }}'
+        sequence: !input "sc1_brightness_lower"
 
-      - conditions: ["{{ clean_action in ['brightness_step_up', 'brightness_move_up', 'brightness_step_down', 'brightness_move_down'] }}"]
-        sequence:
-          - action: light.turn_on
-            target:
-              entity_id: "{{ target_light }}"
-            data:
-              brightness_step_pct: >-
-                {% if 'action_step_size' in payload %}
-                  {% set step = ((payload.get('action_step_size') | float(38)) / 254.0 * 100.0) | round(0) | int %}
-                {% else %}
-                  {% set step = dim_step_default | int(15) %}
-                {% endif %}
-                {% set step = step if step > 0 else 15 %}
-                {{ step if 'up' in clean_action else -step }}
+      - conditions:
+          - condition: template
+            value_template: '{{ cmd in ["brightness_step_up_1", "brightness_move_up_1"] }}'
+        sequence: !input "sc1_brightness_higher"
 
-      - conditions: ["{{ clean_action in ['color_temperature_step_up', 'color_temperature_move', 'color_temperature_step_down'] }}"]
-        sequence:
-          - action: light.turn_on
-            target:
-              entity_id: "{{ target_light }}"
-            data:
-              kelvin: "{{ target_kelvin }}"
+      - conditions:
+          - condition: template
+            value_template: '{{ cmd in ["color_temperature_step_up_1", "color_temperature_move_up_1"] }}'
+        sequence: !input "sc1_fire"
 
-      - conditions: ["{{ (gid | string) == '1' }}"]
-        sequence:
-          - choose:
-              - conditions: ["{{ clean_action == 'recall_1' }}"]
-                sequence: !input t1_s1
-              - conditions: ["{{ clean_action == 'recall_2' }}"]
-                sequence: !input t1_s2
-              - conditions: ["{{ clean_action == 'recall_3' }}"]
-                sequence: !input t1_s3
-              - conditions: ["{{ clean_action == 'recall_4' }}"]
-                sequence: !input t1_s4
-              - conditions: ["{{ clean_action == 'recall_5' }}"]
-                sequence: !input t1_s5
-              - conditions: ["{{ clean_action == 'recall_6' }}"]
-                sequence: !input t1_s6
-              - conditions: ["{{ clean_action == 'recall_7' }}"]
-                sequence: !input t1_s7
-              - conditions: ["{{ clean_action == 'hue_move' }}"]
-                sequence: !input t1_move
+      - conditions:
+          - condition: template
+            value_template: '{{ cmd == "color_temperature_move_1" }}'
+        sequence: !input "sc1_skip"
 
-      - conditions: ["{{ (gid | string) == '2' }}"]
-        sequence:
-          - choose:
-              - conditions: ["{{ clean_action == 'recall_1' }}"]
-                sequence: !input t2_s1
-              - conditions: ["{{ clean_action == 'recall_2' }}"]
-                sequence: !input t2_s2
-              - conditions: ["{{ clean_action == 'recall_3' }}"]
-                sequence: !input t2_s3
-              - conditions: ["{{ clean_action == 'recall_4' }}"]
-                sequence: !input t2_s4
-              - conditions: ["{{ clean_action == 'recall_5' }}"]
-                sequence: !input t2_s5
-              - conditions: ["{{ clean_action == 'recall_6' }}"]
-                sequence: !input t2_s6
-              - conditions: ["{{ clean_action == 'recall_7' }}"]
-                sequence: !input t2_s7
-              - conditions: ["{{ clean_action == 'hue_move' }}"]
-                sequence: !input t2_move
+      - conditions:
+          - condition: template
+            value_template: '{{ cmd in ["color_temperature_step_down_1", "color_temperature_move_down_1"] }}'
+        sequence: !input "sc1_snow"
 
-      - conditions: ["{{ (gid | string) == '3' }}"]
-        sequence:
-          - choose:
-              - conditions: ["{{ clean_action == 'recall_1' }}"]
-                sequence: !input t3_s1
-              - conditions: ["{{ clean_action == 'recall_2' }}"]
-                sequence: !input t3_s2
-              - conditions: ["{{ clean_action == 'recall_3' }}"]
-                sequence: !input t3_s3
-              - conditions: ["{{ clean_action == 'recall_4' }}"]
-                sequence: !input t3_s4
-              - conditions: ["{{ clean_action == 'recall_5' }}"]
-                sequence: !input t3_s5
-              - conditions: ["{{ clean_action == 'recall_6' }}"]
-                sequence: !input t3_s6
-              - conditions: ["{{ clean_action == 'recall_7' }}"]
-                sequence: !input t3_s7
-              - conditions: ["{{ clean_action == 'hue_move' }}"]
-                sequence: !input t3_move
+      - conditions:
+          - condition: template
+            value_template: '{{ cmd == "recall_1_1" }}'
+        sequence: !input "sc1_s1"
 
-      - conditions: ["{{ (gid | string) == '4' }}"]
-        sequence:
-          - choose:
-              - conditions: ["{{ clean_action == 'recall_1' }}"]
-                sequence: !input t4_s1
-              - conditions: ["{{ clean_action == 'recall_2' }}"]
-                sequence: !input t4_s2
-              - conditions: ["{{ clean_action == 'recall_3' }}"]
-                sequence: !input t4_s3
-              - conditions: ["{{ clean_action == 'recall_4' }}"]
-                sequence: !input t4_s4
-              - conditions: ["{{ clean_action == 'recall_5' }}"]
-                sequence: !input t4_s5
-              - conditions: ["{{ clean_action == 'recall_6' }}"]
-                sequence: !input t4_s6
-              - conditions: ["{{ clean_action == 'recall_7' }}"]
-                sequence: !input t4_s7
-              - conditions: ["{{ clean_action == 'hue_move' }}"]
-                sequence: !input t4_move
+      - conditions:
+          - condition:
