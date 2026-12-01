@@ -2,7 +2,7 @@ blueprint:
   name: Paulmann 501.40
   description: >
     Steuert Lichter bzw. Lichtgruppen in Abhängigkeit der Tasten der Paulmann 501.40 die per Zigbee2Mqtt eingebunden ist.
-    Version: 1.0.10
+    Version: 1.0.11
   domain: automation
   input:
     mqtt_topic:
