@@ -1,0 +1,149 @@
+blueprint:
+  name: Paulmann 501.40 (4-Gruppen Fernbedienung)
+  description: Steuert bis zu 4 Lampen oder Lampengruppen über eine einzige zentrale Zuordnung.
+  domain: automation
+  input:
+    mqtt_topic:
+      name: Zigbee2MQTT Haupt-Topic der Fernbedienung
+      description: Ohne /action am Ende (z. B. zigbee2mqtt/paulmann_fb)
+      default: zigbee2mqtt/paulmann_fb
+      selector:
+        text:
+    light_1:
+      name: Licht / Gruppe 1
+      selector:
+        entity:
+          domain: light
+    light_2:
+      name: Licht / Gruppe 2
+      default: []
+      selector:
+        entity:
+          domain: light
+    light_3:
+      name: Licht / Gruppe 3
+      default: []
+      selector:
+        entity:
+          domain: light
+    light_4:
+      name: Licht / Gruppe 4
+      default: []
+      selector:
+        entity:
+          domain: light
+
+mode: queued
+max: 10
+
+triggers:
+  - trigger: mqtt
+    topic: !input mqtt_topic
+
+variables:
+  l1: !input light_1
+  l2: !input light_2
+  l3: !input light_3
+  l4: !input light_4
+  payload: "{{ trigger.payload_json if trigger.payload_json is defined else {} }}"
+  raw_action: "{{ payload.get('action', '') }}"
+  # Ermittelt die Gruppe entweder aus action_group oder aus dem Suffix (_1 bis _4)
+  group_id: >-
+    {% if payload.get('action_group') is not none %}
+      {{ payload.get('action_group') | string }}
+    {% elif raw_action.endswith('_1') %}
+      1
+    {% elif raw_action.endswith('_2') %}
+      2
+    {% elif raw_action.endswith('_3') %}
+      3
+    {% elif raw_action.endswith('_4') %}
+      4
+    {% else %}
+      1
+    {% endif %}
+  # Bereinigt die Action vom Suffix (_1.._4), damit unten jede Aktion nur 1x steht
+  clean_action: >-
+    {{ raw_action | regex_replace('_[1-4]$', '') }}
+  # Zentrale Zuordnung: Hier wird einmalig das Ziel-Licht bestimmt
+  target_light: >-
+    {% set map = {'1': l1, '2': l2, '3': l3, '4': l4} %}
+    {{ map.get(group_id, l1) }}
+
+conditions:
+  - condition: template
+    value_template: "{{ clean_action != '' and target_light not in ['', 'none', [], none] }}"
+
+actions:
+  - choose:
+      - conditions:
+          - condition: template
+            value_template: "{{ clean_action == 'on' }}"
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: "{{ target_light }}"
+
+      - conditions:
+          - condition: template
+            value_template: "{{ clean_action == 'off' }}"
+        sequence:
+          - action: light.turn_off
+            target:
+              entity_id: "{{ target_light }}"
+
+      - conditions:
+          - condition: template
+            value_template: "{{ clean_action in ['brightness_step_up', 'brightness_move_up'] }}"
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: "{{ target_light }}"
+            data:
+              brightness_step_pct: 15
+
+      - conditions:
+          - condition: template
+            value_template: "{{ clean_action in ['brightness_step_down', 'brightness_move_down'] }}"
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: "{{ target_light }}"
+            data:
+              brightness_step_pct: -15
+
+      - conditions:
+          - condition: template
+            value_template: "{{ clean_action in ['color_temperature_step_up', 'color_temperature_move_up'] }}"
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: "{{ target_light }}"
+            data:
+              kelvin: >-
+                {% set cur = state_attr(target_light, 'color_temp_kelvin') | int(3000) %}
+                {{ [cur + 400, state_attr(target_light, 'max_color_temp_kelvin') | int(6500)] | min }}
+
+      - conditions:
+          - condition: template
+            value_template: "{{ clean_action in ['color_temperature_step_down', 'color_temperature_move_down'] }}"
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: "{{ target_light }}"
+            data:
+              kelvin: >-
+                {% set cur = state_attr(target_light, 'color_temp_kelvin') | int(3000) %}
+                {{ [cur - 400, state_attr(target_light, 'min_color_temp_kelvin') | int(2000)] | max }}
+
+      - conditions:
+          - condition: template
+            value_template: "{{ clean_action in ['enhanced_move_to_hue_and_saturation', 'move_to_hue_and_saturation'] }}"
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: "{{ target_light }}"
+            data:
+              hs_color:
+                - "{{ ((payload.get('action_hue', 0) | float) / 65535 * 360) | round(0) }}"
+                - "{{ ((payload.get('action_saturation', 254) | float) / 254 * 100) | round(0) }}"
