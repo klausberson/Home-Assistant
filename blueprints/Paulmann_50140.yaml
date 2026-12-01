@@ -2,12 +2,10 @@ blueprint:
   name: Paulmann 501.40
   description: >
     Steuert Lichter bzw. Lichtgruppen in Abhängigkeit der Tasten der Paulmann 501.40 die per Zigbee2Mqtt eingebunden ist.
-    Version: 1.0.12
+    Version: 1.0.13
   domain: automation
 
-
   input:
-    # Remote MQTT Topic
     mqtt_topic:
       name: "Zigbee2MQTT Topic"
       description: "Das MQTT-Topic der Fernbedienung in Zigbee2MQTT (z. B. zigbee2mqtt/Kinderzimmer Fernbedienung)."
@@ -15,7 +13,6 @@ blueprint:
       selector:
         text: {}
 
-    # Definition of the actions
     s1_section:
       name: "Scene 1"
       icon: mdi:numeric-1-box
@@ -26,97 +23,81 @@ blueprint:
           selector:
             action: {}
           default: []
-
         sc1_power_on:
           name: "⏻ Power - On"
           selector:
             action: {}
           default: []
-
         sc1_brightness_lower:
           name: "━ Lower brightness"
           selector:
             action: {}
           default: []
-
         sc1_brightness_higher:
           name: "✚ Higher brightness"
           selector:
             action: {}
           default: []
-
         sc1_fire:
           name: "🔥 Fire"
           selector:
             action: {}
           default: []
-
         sc1_skip:
           name: "⏭️ Skip"
           selector:
             action: {}
           default: []
-
         sc1_snow:
           name: "❄️ Snow"
           selector:
             action: {}
           default: []
-
         sc1_s1:
           name: "🔘 S1"
           selector:
             action: {}
           default: []
-
         sc1_s2:
           name: "🔘 S2"
           selector:
             action: {}
           default: []
-
         sc1_s3:
           name: "🔘 S3"
           selector:
             action: {}
           default: []
-
         sc1_s4:
           name: "🔘 S4"
           selector:
             action: {}
           default: []
-
         sc1_s5:
           name: "🔘 S5"
           selector:
             action: {}
           default: []
-
         sc1_s6:
           name: "🔘 S6"
           selector:
             action: {}
           default: []
-
         sc1_s7:
           name: "🔘 S7"
           selector:
             action: {}
           default: []
-
         sc1_repeat:
           name: "🔄 Repeat"
           selector:
             action: {}
           default: []
-
         sc1_color_wheel_button:
           name: "◑ Color wheel - Button"
           selector:
             action: {}
           default: []
-
         sc1_color_wheel_light:
           name: "💡 Color wheel - Light"
           selector:
@@ -124,7 +105,6 @@ blueprint:
               filter:
                 - domain: light
           default: []
-
         sc1_color_wheel_saturation:
           name: "🎚️ Color wheel - Saturation"
           selector:
@@ -132,7 +112,6 @@ blueprint:
               min: 0
               max: 100
           default: 100
-
         sc1_color_wheel_on_if_off:
           name: "🧠 Color wheel - Turn on, if off"
           selector:
@@ -149,97 +128,81 @@ blueprint:
           selector:
             action: {}
           default: []
-
         sc2_power_on:
           name: "⏻ Power - On"
           selector:
             action: {}
           default: []
-
         sc2_brightness_lower:
           name: "━ Lower brightness"
           selector:
             action: {}
           default: []
-
         sc2_brightness_higher:
           name: "✚ Higher brightness"
           selector:
             action: {}
           default: []
-
         sc2_fire:
           name: "🔥 Fire"
           selector:
             action: {}
           default: []
-
         sc2_skip:
           name: "⏭️ Skip"
           selector:
             action: {}
           default: []
-
         sc2_snow:
           name: "❄️ Snow"
           selector:
             action: {}
           default: []
-
         sc2_s1:
           name: "🔘 S1"
           selector:
             action: {}
           default: []
-
         sc2_s2:
           name: "🔘 S2"
           selector:
             action: {}
           default: []
-
         sc2_s3:
           name: "🔘 S3"
           selector:
             action: {}
           default: []
-
         sc2_s4:
           name: "🔘 S4"
           selector:
             action: {}
           default: []
-
         sc2_s5:
           name: "🔘 S5"
           selector:
             action: {}
           default: []
-
         sc2_s6:
           name: "🔘 S6"
           selector:
             action: {}
           default: []
-
         sc2_s7:
           name: "🔘 S7"
           selector:
             action: {}
           default: []
-
         sc2_repeat:
           name: "🔄 Repeat"
           selector:
             action: {}
           default: []
-
         sc2_color_wheel_button:
           name: "◑ Color wheel - Button"
           selector:
             action: {}
           default: []
-
         sc2_color_wheel_light:
           name: "💡 Color wheel - Light"
           selector:
@@ -247,7 +210,6 @@ blueprint:
               filter:
                 - domain: light
           default: []
-
         sc2_color_wheel_saturation:
           name: "🎚️ Color wheel - Saturation"
           selector:
@@ -255,7 +217,6 @@ blueprint:
               min: 0
               max: 100
           default: 100
-
         sc2_color_wheel_on_if_off:
           name: "🧠 Color wheel - Turn on, if off"
           selector:
@@ -272,97 +233,81 @@ blueprint:
           selector:
             action: {}
           default: []
-
         sc3_power_on:
           name: "⏻ Power - On"
           selector:
             action: {}
           default: []
-
         sc3_brightness_lower:
           name: "━ Lower brightness"
           selector:
             action: {}
           default: []
-
         sc3_brightness_higher:
           name: "✚ Higher brightness"
           selector:
             action: {}
           default: []
-
         sc3_fire:
           name: "🔥 Fire"
           selector:
             action: {}
           default: []
-
         sc3_skip:
           name: "⏭️ Skip"
           selector:
             action: {}
           default: []
-
         sc3_snow:
           name: "❄️ Snow"
           selector:
             action: {}
           default: []
-
         sc3_s1:
           name: "🔘 S1"
           selector:
             action: {}
           default: []
-
         sc3_s2:
           name: "🔘 S2"
           selector:
             action: {}
           default: []
-
         sc3_s3:
           name: "🔘 S3"
           selector:
             action: {}
           default: []
-
         sc3_s4:
           name: "🔘 S4"
           selector:
             action: {}
           default: []
-
         sc3_s5:
           name: "🔘 S5"
           selector:
             action: {}
           default: []
-
         sc3_s6:
           name: "🔘 S6"
           selector:
             action: {}
           default: []
-
         sc3_s7:
           name: "🔘 S7"
           selector:
             action: {}
           default: []
-
         sc3_repeat:
           name: "🔄 Repeat"
           selector:
             action: {}
           default: []
-
         sc3_color_wheel_button:
           name: "◑ Color wheel - Button"
           selector:
             action: {}
           default: []
-
         sc3_color_wheel_light:
           name: "💡 Color wheel - Light"
           selector:
@@ -370,7 +315,6 @@ blueprint:
               filter:
                 - domain: light
           default: []
-
         sc3_color_wheel_saturation:
           name: "🎚️ Color wheel - Saturation"
           selector:
@@ -378,7 +322,6 @@ blueprint:
               min: 0
               max: 100
           default: 100
-
         sc3_color_wheel_on_if_off:
           name: "🧠 Color wheel - Turn on, if off"
           selector:
@@ -395,97 +338,81 @@ blueprint:
           selector:
             action: {}
           default: []
-
         sc4_power_on:
           name: "⏻ Power - On"
           selector:
             action: {}
           default: []
-
         sc4_brightness_lower:
           name: "━ Lower brightness"
           selector:
             action: {}
           default: []
-
         sc4_brightness_higher:
           name: "✚ Higher brightness"
           selector:
             action: {}
           default: []
-
         sc4_fire:
           name: "🔥 Fire"
           selector:
             action: {}
           default: []
-
         sc4_skip:
           name: "⏭️ Skip"
           selector:
             action: {}
           default: []
-
         sc4_snow:
           name: "❄️ Snow"
           selector:
             action: {}
           default: []
-
         sc4_s1:
           name: "🔘 S1"
           selector:
             action: {}
           default: []
-
         sc4_s2:
           name: "🔘 S2"
           selector:
             action: {}
           default: []
-
         sc4_s3:
           name: "🔘 S3"
           selector:
             action: {}
           default: []
-
         sc4_s4:
           name: "🔘 S4"
           selector:
             action: {}
           default: []
-
         sc4_s5:
           name: "🔘 S5"
           selector:
             action: {}
           default: []
-
         sc4_s6:
           name: "🔘 S6"
           selector:
             action: {}
           default: []
-
         sc4_s7:
           name: "🔘 S7"
           selector:
             action: {}
           default: []
-
         sc4_repeat:
           name: "🔄 Repeat"
           selector:
             action: {}
           default: []
-
         sc4_color_wheel_button:
           name: "◑ Color wheel - Button"
           selector:
             action: {}
           default: []
-
         sc4_color_wheel_light:
           name: "💡 Color wheel - Light"
           selector:
@@ -493,7 +420,6 @@ blueprint:
               filter:
                 - domain: light
           default: []
-
         sc4_color_wheel_saturation:
           name: "🎚️ Color wheel - Saturation"
           selector:
@@ -501,7 +427,6 @@ blueprint:
               min: 0
               max: 100
           default: 100
-
         sc4_color_wheel_on_if_off:
           name: "🧠 Color wheel - Turn on, if off"
           selector:
@@ -520,52 +445,150 @@ variables:
   payload: "{{ raw_msg | from_json if raw_msg.startswith('{') else (trigger.payload_json if trigger.payload_json is defined and trigger.payload_json is mapping else {}) }}"
   cmd: "{{ payload.get('action', '') | string | trim }}"
 
+  has_sc1_power_off: "{{ (sc1_power_off_raw | default([])) | length > 0 }}"
+  sc1_power_off_raw: !input sc1_power_off
+  has_sc1_power_on: "{{ (sc1_power_on_raw | default([])) | length > 0 }}"
+  sc1_power_on_raw: !input sc1_power_on
+  has_sc1_brightness_lower: "{{ (sc1_brightness_lower_raw | default([])) | length > 0 }}"
+  sc1_brightness_lower_raw: !input sc1_brightness_lower
+  has_sc1_brightness_higher: "{{ (sc1_brightness_higher_raw | default([])) | length > 0 }}"
+  sc1_brightness_higher_raw: !input sc1_brightness_higher
+  has_sc1_fire: "{{ (sc1_fire_raw | default([])) | length > 0 }}"
+  sc1_fire_raw: !input sc1_fire
+  has_sc1_skip: "{{ (sc1_skip_raw | default([])) | length > 0 }}"
+  sc1_skip_raw: !input sc1_skip
+  has_sc1_snow: "{{ (sc1_snow_raw | default([])) | length > 0 }}"
+  sc1_snow_raw: !input sc1_snow
+  has_sc1_s1: "{{ (sc1_s1_raw | default([])) | length > 0 }}"
+  sc1_s1_raw: !input sc1_s1
+  has_sc1_s2: "{{ (sc1_s2_raw | default([])) | length > 0 }}"
+  sc1_s2_raw: !input sc1_s2
+  has_sc1_s3: "{{ (sc1_s3_raw | default([])) | length > 0 }}"
+  sc1_s3_raw: !input sc1_s3
+  has_sc1_s4: "{{ (sc1_s4_raw | default([])) | length > 0 }}"
+  sc1_s4_raw: !input sc1_s4
+  has_sc1_s5: "{{ (sc1_s5_raw | default([])) | length > 0 }}"
+  sc1_s5_raw: !input sc1_s5
+  has_sc1_s6: "{{ (sc1_s6_raw | default([])) | length > 0 }}"
+  sc1_s6_raw: !input sc1_s6
+  has_sc1_s7: "{{ (sc1_s7_raw | default([])) | length > 0 }}"
+  sc1_s7_raw: !input sc1_s7
+  has_sc1_repeat: "{{ (sc1_repeat_raw | default([])) | length > 0 }}"
+  sc1_repeat_raw: !input sc1_repeat
+  has_sc1_color_wheel_button: "{{ (sc1_color_wheel_button_raw | default([])) | length > 0 }}"
+  sc1_color_wheel_button_raw: !input sc1_color_wheel_button
+
 condition:
   - condition: template
     value_template: "{{ cmd != '' }}"
 
 action:
   - choose:
-      # ================= SCENE 1 =================
       - conditions:
           - condition: template
-            value_template: '{{ cmd == "off_1" }}'
+            value_template: '{{ cmd == "off_1" and has_sc1_power_off }}'
         sequence: !input "sc1_power_off"
 
       - conditions:
           - condition: template
-            value_template: '{{ cmd == "on_1" }}'
+            value_template: '{{ cmd == "on_1" and has_sc1_power_on }}'
         sequence: !input "sc1_power_on"
 
       - conditions:
           - condition: template
-            value_template: '{{ cmd in ["brightness_step_down_1", "brightness_move_down_1"] }}'
+            value_template: '{{ cmd in ["brightness_step_down_1", "brightness_move_down_1"] and has_sc1_brightness_lower }}'
         sequence: !input "sc1_brightness_lower"
 
       - conditions:
           - condition: template
-            value_template: '{{ cmd in ["brightness_step_up_1", "brightness_move_up_1"] }}'
+            value_template: '{{ cmd in ["brightness_step_up_1", "brightness_move_up_1"] and has_sc1_brightness_higher }}'
         sequence: !input "sc1_brightness_higher"
 
       - conditions:
           - condition: template
-            value_template: '{{ cmd in ["color_temperature_step_up_1", "color_temperature_move_up_1"] }}'
+            value_template: '{{ cmd in ["color_temperature_step_up_1", "color_temperature_move_up_1"] and has_sc1_fire }}'
         sequence: !input "sc1_fire"
 
       - conditions:
           - condition: template
-            value_template: '{{ cmd == "color_temperature_move_1" }}'
+            value_template: '{{ cmd == "color_temperature_move_1" and has_sc1_skip }}'
         sequence: !input "sc1_skip"
 
       - conditions:
           - condition: template
-            value_template: '{{ cmd in ["color_temperature_step_down_1", "color_temperature_move_down_1"] }}'
+            value_template: '{{ cmd in ["color_temperature_step_down_1", "color_temperature_move_down_1"] and has_sc1_snow }}'
         sequence: !input "sc1_snow"
 
       - conditions:
           - condition: template
-            value_template: '{{ cmd == "recall_1_1" }}'
+            value_template: '{{ cmd == "recall_1_1" and has_sc1_s1 }}'
         sequence: !input "sc1_s1"
 
       - conditions:
-          - condition:
+          - condition: template
+            value_template: '{{ cmd == "recall_2_1" and has_sc1_s2 }}'
+        sequence: !input "sc1_s2"
+
+      - conditions:
+          - condition: template
+            value_template: '{{ cmd == "recall_3_1" and has_sc1_s3 }}'
+        sequence: !input "sc1_s3"
+
+      - conditions:
+          - condition: template
+            value_template: '{{ cmd == "recall_4_1" and has_sc1_s4 }}'
+        sequence: !input "sc1_s4"
+
+      - conditions:
+          - condition: template
+            value_template: '{{ cmd == "recall_5_1" and has_sc1_s5 }}'
+        sequence: !input "sc1_s5"
+
+      - conditions:
+          - condition: template
+            value_template: '{{ cmd == "recall_6_1" and has_sc1_s6 }}'
+        sequence: !input "sc1_s6"
+
+      - conditions:
+          - condition: template
+            value_template: '{{ cmd == "recall_7_1" and has_sc1_s7 }}'
+        sequence: !input "sc1_s7"
+
+      - conditions:
+          - condition: template
+            value_template: '{{ cmd == "hue_move_1" and has_sc1_repeat }}'
+        sequence: !input "sc1_repeat"
+
+      - conditions:
+          - condition: template
+            value_template: '{{ cmd == "saturation_move_1" and has_sc1_color_wheel_button }}'
+        sequence: !input "sc1_color_wheel_button"
+
+      - conditions:
+          - condition: template
+            value_template: '{{ cmd == "hue_saturation_move_1" and "action_hue" in payload }}'
+        sequence:
+          - variables:
+              light: !input "sc1_color_wheel_light"
+              do_it_anyway: !input "sc1_color_wheel_on_if_off"
+              hue_val: "{{ payload.get('action_hue', 0) | float(0) }}"
+          - if:
+              - condition: template
+                value_template: '{{ (light | string) not in ["", "[]", "None"] and (do_it_anyway or is_state(light, "on")) }}'
+            then:
+              - action: light.turn_on
+                target:
+                  entity_id: !input "sc1_color_wheel_light"
+                data:
+                  hs_color:
+                    - "{{ hue_val }}"
+                    - !input "sc1_color_wheel_saturation"
+
+      - conditions:
+          - condition: template
+            value_template: '{{ cmd == "off_2" }}'
+        sequence:
+          - if:
+              - condition: template
+                value_template: '{{ (!input sc2_power_off) | length > 0 }}'
+            then: !input "sc2_power_off"
