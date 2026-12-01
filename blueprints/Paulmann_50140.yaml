@@ -2,7 +2,6 @@ blueprint:
   name: Paulmann 501.40
   description: >
     Steuert Lichter bzw. Lichtgruppen in Abhängigkeit der Tasten der Paulmann 501.40 die per Zigbee2Mqtt eingebunden ist.
-    Version: 1.0.6 — Fix MQTT-Trigger (platform: mqtt und Payload-Parsing)
   domain: automation
   input:
     mqtt_topic:
@@ -331,8 +330,8 @@ blueprint:
 mode: queued
 max: 10
 
-trigger:
-  - platform: mqtt
+triggers:
+  - trigger: mqtt
     topic: !input mqtt_topic
 
 variables:
@@ -355,8 +354,7 @@ variables:
   c4: !input t4_cold
 
   dim_step_default: !input dim_step_pct
-  payload_raw: "{{ trigger.payload | default('{}') }}"
-  payload: "{{ payload_raw | from_json if payload_raw is string and (payload_raw | trim).startswith('{') else (trigger.payload_json if trigger.payload_json is defined and trigger.payload_json is mapping else {}) }}"
+  payload: "{{ trigger.payload_json if trigger.payload_json is defined and trigger.payload_json is mapping else {} }}"
   raw_action: "{{ payload.get('action', '') | string | trim }}"
   gid: >-
     {% if raw_action.endswith('_1') %}1
@@ -396,14 +394,14 @@ variables:
       3000
     {% endif %}
 
-condition:
+conditions:
   - condition: template
     value_template: >-
       {{ clean_action != ''
          and gid in ['1', '2', '3', '4']
          and (target_light | string) not in ['', 'none', '[]', 'None'] }}
 
-action:
+actions:
   - choose:
       - conditions: ["{{ clean_action == 'on' }}"]
         sequence:
