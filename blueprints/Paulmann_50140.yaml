@@ -2,7 +2,7 @@ blueprint:
   name: Paulmann 501.40
   description: >
     Steuert Lichter bzw. Lichtgruppen in Abhängigkeit der Tasten der Paulmann 501.40 die per Zigbee2Mqtt eingebunden ist.
-    Version: 1.0.3 — Fix MQTT-Trigger und Payload-Auswertung
+    Version: 1.0.4 — Flache Inputs und direkte Licht-/Action-Auswertung
   domain: automation
   input:
     mqtt_topic:
@@ -20,329 +20,317 @@ blueprint:
           unit_of_measurement: "%"
           mode: slider
 
-    taste_1_section:
-      name: Taste 1
-      collapsed: false
-      input:
-        light_1:
-          name: Auswahl Licht / Gruppe
-          default: []
-          selector:
-            entity:
-              domain: light
-        t1_warm:
-          name: Warm (K)
-          default: 2200
-          selector:
-            number:
-              min: 1700
-              max: 6500
-              step: 50
-              unit_of_measurement: "K"
-              mode: slider
-        t1_neutral:
-          name: Neutral (K)
-          default: 3000
-          selector:
-            number:
-              min: 1700
-              max: 6500
-              step: 50
-              unit_of_measurement: "K"
-              mode: slider
-        t1_cold:
-          name: Kalt (K)
-          default: 4500
-          selector:
-            number:
-              min: 1700
-              max: 6500
-              step: 50
-              unit_of_measurement: "K"
-              mode: slider
-        t1_s1:
-          name: S1
-          default: []
-          selector:
-            action:
-        t1_s2:
-          name: S2
-          default: []
-          selector:
-            action:
-        t1_s3:
-          name: S3
-          default: []
-          selector:
-            action:
-        t1_s4:
-          name: S4
-          default: []
-          selector:
-            action:
-        t1_s5:
-          name: S5
-          default: []
-          selector:
-            action:
-        t1_s6:
-          name: S6
-          default: []
-          selector:
-            action:
-        t1_s7:
-          name: S7
-          default: []
-          selector:
-            action:
-        t1_move:
-          name: Move
-          default: []
-          selector:
-            action:
+    # --- Gruppe / Taste 1 (_1) ---
+    light_1:
+      name: Licht 1
+      default: []
+      selector:
+        entity:
+          domain: light
+    t1_warm:
+      name: Warm (K) 1
+      default: 2200
+      selector:
+        number:
+          min: 1700
+          max: 6500
+          step: 50
+          unit_of_measurement: "K"
+          mode: slider
+    t1_neutral:
+      name: Neutral (K) 1
+      default: 3000
+      selector:
+        number:
+          min: 1700
+          max: 6500
+          step: 50
+          unit_of_measurement: "K"
+          mode: slider
+    t1_cold:
+      name: Kalt (K) 1
+      default: 4500
+      selector:
+        number:
+          min: 1700
+          max: 6500
+          step: 50
+          unit_of_measurement: "K"
+          mode: slider
+    t1_s1:
+      name: S1 (1)
+      default: []
+      selector:
+        action:
+    t1_s2:
+      name: S2 (1)
+      default: []
+      selector:
+        action:
+    t1_s3:
+      name: S3 (1)
+      default: []
+      selector:
+        action:
+    t1_s4:
+      name: S4 (1)
+      default: []
+      selector:
+        action:
+    t1_s5:
+      name: S5 (1)
+      default: []
+      selector:
+        action:
+    t1_s6:
+      name: S6 (1)
+      default: []
+      selector:
+        action:
+    t1_s7:
+      name: S7 (1)
+      default: []
+      selector:
+        action:
+    t1_move:
+      name: Move (1)
+      default: []
+      selector:
+        action:
 
-    taste_2_section:
-      name: Taste 2
-      collapsed: true
-      input:
-        light_2:
-          name: Auswahl Licht / Gruppe
-          default: []
-          selector:
-            entity:
-              domain: light
-        t2_warm:
-          name: Warm (K)
-          default: 2200
-          selector:
-            number:
-              min: 1700
-              max: 6500
-              step: 50
-              unit_of_measurement: "K"
-              mode: slider
-        t2_neutral:
-          name: Neutral (K)
-          default: 3000
-          selector:
-            number:
-              min: 1700
-              max: 6500
-              step: 50
-              unit_of_measurement: "K"
-              mode: slider
-        t2_cold:
-          name: Kalt (K)
-          default: 4500
-          selector:
-            number:
-              min: 1700
-              max: 6500
-              step: 50
-              unit_of_measurement: "K"
-              mode: slider
-        t2_s1:
-          name: S1
-          default: []
-          selector:
-            action:
-        t2_s2:
-          name: S2
-          default: []
-          selector:
-            action:
-        t2_s3:
-          name: S3
-          default: []
-          selector:
-            action:
-        t2_s4:
-          name: S4
-          default: []
-          selector:
-            action:
-        t2_s5:
-          name: S5
-          default: []
-          selector:
-            action:
-        t2_s6:
-          name: S6
-          default: []
-          selector:
-            action:
-        t2_s7:
-          name: S7
-          default: []
-          selector:
-            action:
-        t2_move:
-          name: Move
-          default: []
-          selector:
-            action:
+    # --- Gruppe / Taste 2 (_2) ---
+    light_2:
+      name: Licht 2
+      default: []
+      selector:
+        entity:
+          domain: light
+    t2_warm:
+      name: Warm (K) 2
+      default: 2200
+      selector:
+        number:
+          min: 1700
+          max: 6500
+          step: 50
+          unit_of_measurement: "K"
+          mode: slider
+    t2_neutral:
+      name: Neutral (K) 2
+      default: 3000
+      selector:
+        number:
+          min: 1700
+          max: 6500
+          step: 50
+          unit_of_measurement: "K"
+          mode: slider
+    t2_cold:
+      name: Kalt (K) 2
+      default: 4500
+      selector:
+        number:
+          min: 1700
+          max: 6500
+          step: 50
+          unit_of_measurement: "K"
+          mode: slider
+    t2_s1:
+      name: S1 (2)
+      default: []
+      selector:
+        action:
+    t2_s2:
+      name: S2 (2)
+      default: []
+      selector:
+        action:
+    t2_s3:
+      name: S3 (2)
+      default: []
+      selector:
+        action:
+    t2_s4:
+      name: S4 (2)
+      default: []
+      selector:
+        action:
+    t2_s5:
+      name: S5 (2)
+      default: []
+      selector:
+        action:
+    t2_s6:
+      name: S6 (2)
+      default: []
+      selector:
+        action:
+    t2_s7:
+      name: S7 (2)
+      default: []
+      selector:
+        action:
+    t2_move:
+      name: Move (2)
+      default: []
+      selector:
+        action:
 
-    taste_3_section:
-      name: Taste 3
-      collapsed: true
-      input:
-        light_3:
-          name: Auswahl Licht / Gruppe
-          default: []
-          selector:
-            entity:
-              domain: light
-        t3_warm:
-          name: Warm (K)
-          default: 2200
-          selector:
-            number:
-              min: 1700
-              max: 6500
-              step: 50
-              unit_of_measurement: "K"
-              mode: slider
-        t3_neutral:
-          name: Neutral (K)
-          default: 3000
-          selector:
-            number:
-              min: 1700
-              max: 6500
-              step: 50
-              unit_of_measurement: "K"
-              mode: slider
-        t3_cold:
-          name: Kalt (K)
-          default: 4500
-          selector:
-            number:
-              min: 1700
-              max: 6500
-              step: 50
-              unit_of_measurement: "K"
-              mode: slider
-        t3_s1:
-          name: S1
-          default: []
-          selector:
-            action:
-        t3_s2:
-          name: S2
-          default: []
-          selector:
-            action:
-        t3_s3:
-          name: S3
-          default: []
-          selector:
-            action:
-        t3_s4:
-          name: S4
-          default: []
-          selector:
-            action:
-        t3_s5:
-          name: S5
-          default: []
-          selector:
-            action:
-        t3_s6:
-          name: S6
-          default: []
-          selector:
-            action:
-        t3_s7:
-          name: S7
-          default: []
-          selector:
-            action:
-        t3_move:
-          name: Move
-          default: []
-          selector:
-            action:
+    # --- Gruppe / Taste 3 (_3) ---
+    light_3:
+      name: Licht 3
+      default: []
+      selector:
+        entity:
+          domain: light
+    t3_warm:
+      name: Warm (K) 3
+      default: 2200
+      selector:
+        number:
+          min: 1700
+          max: 6500
+          step: 50
+          unit_of_measurement: "K"
+          mode: slider
+    t3_neutral:
+      name: Neutral (K) 3
+      default: 3000
+      selector:
+        number:
+          min: 1700
+          max: 6500
+          step: 50
+          unit_of_measurement: "K"
+          mode: slider
+    t3_cold:
+      name: Kalt (K) 3
+      default: 4500
+      selector:
+        number:
+          min: 1700
+          max: 6500
+          step: 50
+          unit_of_measurement: "K"
+          mode: slider
+    t3_s1:
+      name: S1 (3)
+      default: []
+      selector:
+        action:
+    t3_s2:
+      name: S2 (3)
+      default: []
+      selector:
+        action:
+    t3_s3:
+      name: S3 (3)
+      default: []
+      selector:
+        action:
+    t3_s4:
+      name: S4 (3)
+      default: []
+      selector:
+        action:
+    t3_s5:
+      name: S5 (3)
+      default: []
+      selector:
+        action:
+    t3_s6:
+      name: S6 (3)
+      default: []
+      selector:
+        action:
+    t3_s7:
+      name: S7 (3)
+      default: []
+      selector:
+        action:
+    t3_move:
+      name: Move (3)
+      default: []
+      selector:
+        action:
 
-    taste_4_section:
-      name: Taste 4
-      collapsed: true
-      input:
-        light_4:
-          name: Auswahl Licht / Gruppe
-          default: []
-          selector:
-            entity:
-              domain: light
-        t4_warm:
-          name: Warm (K)
-          default: 2200
-          selector:
-            number:
-              min: 1700
-              max: 6500
-              step: 50
-              unit_of_measurement: "K"
-              mode: slider
-        t4_neutral:
-          name: Neutral (K)
-          default: 3000
-          selector:
-            number:
-              min: 1700
-              max: 6500
-              step: 50
-              unit_of_measurement: "K"
-              mode: slider
-        t4_cold:
-          name: Kalt (K)
-          default: 4500
-          selector:
-            number:
-              min: 1700
-              max: 6500
-              step: 50
-              unit_of_measurement: "K"
-              mode: slider
-        t4_s1:
-          name: S1
-          default: []
-          selector:
-            action:
-        t4_s2:
-          name: S2
-          default: []
-          selector:
-            action:
-        t4_s3:
-          name: S3
-          default: []
-          selector:
-            action:
-        t4_s4:
-          name: S4
-          default: []
-          selector:
-            action:
-        t4_s5:
-          name: S5
-          default: []
-          selector:
-            action:
-        t4_s6:
-          name: S6
-          default: []
-          selector:
-            action:
-        t4_s7:
-          name: S7
-          default: []
-          selector:
-            action:
-        t4_move:
-          name: Move
-          default: []
-          selector:
-            action:
+    # --- Gruppe / Taste 4 (_4) ---
+    light_4:
+      name: Licht 4
+      default: []
+      selector:
+        entity:
+          domain: light
+    t4_warm:
+      name: Warm (K) 4
+      default: 2200
+      selector:
+        number:
+          min: 1700
+          max: 6500
+          step: 50
+          unit_of_measurement: "K"
+          mode: slider
+    t4_neutral:
+      name: Neutral (K) 4
+      default: 3000
+      selector:
+        number:
+          min: 1700
+          max: 6500
+          step: 50
+          unit_of_measurement: "K"
+          mode: slider
+    t4_cold:
+      name: Kalt (K) 4
+      default: 4500
+      selector:
+        number:
+          min: 1700
+          max: 6500
+          step: 50
+          unit_of_measurement: "K"
+          mode: slider
+    t4_s1:
+      name: S1 (4)
+      default: []
+      selector:
+        action:
+    t4_s2:
+      name: S2 (4)
+      default: []
+      selector:
+        action:
+    t4_s3:
+      name: S3 (4)
+      default: []
+      selector:
+        action:
+    t4_s4:
+      name: S4 (4)
+      default: []
+      selector:
+        action:
+    t4_s5:
+      name: S5 (4)
+      default: []
+      selector:
+        action:
+    t4_s6:
+      name: S6 (4)
+      default: []
+      selector:
+        action:
+    t4_s7:
+      name: S7 (4)
+      default: []
+      selector:
+        action:
+    t4_move:
+      name: Move (4)
+      default: []
+      selector:
+        action:
 
 mode: queued
 max: 10
@@ -350,12 +338,13 @@ max: 10
 triggers:
   - trigger: mqtt
     topic: !input mqtt_topic
+    value_template: "{{ value_json.action | default('') }}"
 
 variables:
-  l1_raw: !input light_1
-  l2_raw: !input light_2
-  l3_raw: !input light_3
-  l4_raw: !input light_4
+  l1: !input light_1
+  l2: !input light_2
+  l3: !input light_3
+  l4: !input light_4
 
   w1: !input t1_warm
   n1: !input t1_neutral
@@ -372,7 +361,7 @@ variables:
 
   dim_step_default: !input dim_step_pct
   payload: "{{ trigger.payload_json if trigger.payload_json is defined and trigger.payload_json is mapping else {} }}"
-  raw_action: "{{ payload.get('action', '') | string | trim }}"
+  raw_action: "{{ payload.get('action', '') | string }}"
   gid: >-
     {% if raw_action.endswith('_1') %}1
     {% elif raw_action.endswith('_2') %}2
@@ -382,14 +371,11 @@ variables:
   clean_action: "{{ raw_action | regex_replace('_[1-4]$', '') }}"
 
   target_light: >-
-    {% set chosen = l1_raw if gid == '1' else (l2_raw if gid == '2' else (l3_raw if gid == '3' else (l4_raw if gid == '4' else ''))) %}
-    {% if chosen is string %}
-      {{ chosen }}
-    {% elif chosen is sequence and (chosen | length > 0) %}
-      {{ chosen[0] }}
-    {% else %}
-      none
-    {% endif %}
+    {% if gid == '1' %}{{ l1 }}
+    {% elif gid == '2' %}{{ l2 }}
+    {% elif gid == '3' %}{{ l3 }}
+    {% elif gid == '4' %}{{ l4 }}
+    {% else %}none{% endif %}
 
   target_kelvin: >-
     {% if clean_action == 'color_temperature_step_up' %}
@@ -418,8 +404,8 @@ conditions:
   - condition: template
     value_template: >-
       {{ clean_action != ''
-         and (gid | string) in ['1', '2', '3', '4']
-         and (target_light | string) not in ['', 'none', '[]', 'None'] }}
+         and gid in ['1', '2', '3', '4']
+         and target_light not in ['', 'none', [], none] }}
 
 actions:
   - choose:
@@ -464,7 +450,7 @@ actions:
             data:
               kelvin: "{{ target_kelvin }}"
 
-      - conditions: ["{{ (gid | string) == '1' }}"]
+      - conditions: ["{{ gid == '1' }}"]
         sequence:
           - choose:
               - conditions: ["{{ clean_action == 'recall_1' }}"]
@@ -484,7 +470,7 @@ actions:
               - conditions: ["{{ clean_action == 'hue_move' }}"]
                 sequence: !input t1_move
 
-      - conditions: ["{{ (gid | string) == '2' }}"]
+      - conditions: ["{{ gid == '2' }}"]
         sequence:
           - choose:
               - conditions: ["{{ clean_action == 'recall_1' }}"]
@@ -504,7 +490,7 @@ actions:
               - conditions: ["{{ clean_action == 'hue_move' }}"]
                 sequence: !input t2_move
 
-      - conditions: ["{{ (gid | string) == '3' }}"]
+      - conditions: ["{{ gid == '3' }}"]
         sequence:
           - choose:
               - conditions: ["{{ clean_action == 'recall_1' }}"]
@@ -524,7 +510,7 @@ actions:
               - conditions: ["{{ clean_action == 'hue_move' }}"]
                 sequence: !input t3_move
 
-      - conditions: ["{{ (gid | string) == '4' }}"]
+      - conditions: ["{{ gid == '4' }}"]
         sequence:
           - choose:
               - conditions: ["{{ clean_action == 'recall_1' }}"]
