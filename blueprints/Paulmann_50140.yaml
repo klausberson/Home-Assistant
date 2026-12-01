@@ -20,15 +20,14 @@ blueprint:
           unit_of_measurement: "%"
           mode: slider
 
-    # --- Taste 1 (_1) ---
     light_1:
-      name: "Taste 1 — Auswahl Licht / Gruppe"
+      name: Licht 1
       default: []
       selector:
         entity:
           domain: light
     t1_warm:
-      name: "Taste 1 — Warm (K)"
+      name: Warm (K) 1
       default: 2200
       selector:
         number:
@@ -38,7 +37,7 @@ blueprint:
           unit_of_measurement: "K"
           mode: slider
     t1_neutral:
-      name: "Taste 1 — Neutral (K)"
+      name: Neutral (K) 1
       default: 3000
       selector:
         number:
@@ -48,7 +47,7 @@ blueprint:
           unit_of_measurement: "K"
           mode: slider
     t1_cold:
-      name: "Taste 1 — Kalt (K)"
+      name: Kalt (K) 1
       default: 4500
       selector:
         number:
@@ -58,55 +57,54 @@ blueprint:
           unit_of_measurement: "K"
           mode: slider
     t1_s1:
-      name: "Taste 1 — S1 (recall_1_1)"
+      name: S1 (recall_1_1)
       default: []
       selector:
         action:
     t1_s2:
-      name: "Taste 1 — S2 (recall_2_1)"
+      name: S2 (recall_2_1)
       default: []
       selector:
         action:
     t1_s3:
-      name: "Taste 1 — S3 (recall_3_1)"
+      name: S3 (recall_3_1)
       default: []
       selector:
         action:
     t1_s4:
-      name: "Taste 1 — S4 (recall_4_1)"
+      name: S4 (recall_4_1)
       default: []
       selector:
         action:
     t1_s5:
-      name: "Taste 1 — S5 (recall_5_1)"
+      name: S5 (recall_5_1)
       default: []
       selector:
         action:
     t1_s6:
-      name: "Taste 1 — S6 (recall_6_1)"
+      name: S6 (recall_6_1)
       default: []
       selector:
         action:
     t1_s7:
-      name: "Taste 1 — S7 (recall_7_1)"
+      name: S7 (recall_7_1)
       default: []
       selector:
         action:
     t1_move:
-      name: "Taste 1 — Move (hue_move_1)"
+      name: Move (hue_move_1)
       default: []
       selector:
         action:
 
-    # --- Taste 2 (_2) ---
     light_2:
-      name: "Taste 2 — Auswahl Licht / Gruppe"
+      name: Licht 2
       default: []
       selector:
         entity:
           domain: light
     t2_warm:
-      name: "Taste 2 — Warm (K)"
+      name: Warm (K) 2
       default: 2200
       selector:
         number:
@@ -116,7 +114,7 @@ blueprint:
           unit_of_measurement: "K"
           mode: slider
     t2_neutral:
-      name: "Taste 2 — Neutral (K)"
+      name: Neutral (K) 2
       default: 3000
       selector:
         number:
@@ -126,7 +124,7 @@ blueprint:
           unit_of_measurement: "K"
           mode: slider
     t2_cold:
-      name: "Taste 2 — Kalt (K)"
+      name: Kalt (K) 2
       default: 4500
       selector:
         number:
@@ -136,55 +134,54 @@ blueprint:
           unit_of_measurement: "K"
           mode: slider
     t2_s1:
-      name: "Taste 2 — S1 (recall_1_2)"
+      name: S1 (recall_1_2)
       default: []
       selector:
         action:
     t2_s2:
-      name: "Taste 2 — S2 (recall_2_2)"
+      name: S2 (recall_2_2)
       default: []
       selector:
         action:
     t2_s3:
-      name: "Taste 2 — S3 (recall_3_2)"
+      name: S3 (recall_3_2)
       default: []
       selector:
         action:
     t2_s4:
-      name: "Taste 2 — S4 (recall_4_2)"
+      name: S4 (recall_4_2)
       default: []
       selector:
         action:
     t2_s5:
-      name: "Taste 2 — S5 (recall_5_2)"
+      name: S5 (recall_5_2)
       default: []
       selector:
         action:
     t2_s6:
-      name: "Taste 2 — S6 (recall_6_2)"
+      name: S6 (recall_6_2)
       default: []
       selector:
         action:
     t2_s7:
-      name: "Taste 2 — S7 (recall_7_2)"
+      name: S7 (recall_7_2)
       default: []
       selector:
         action:
     t2_move:
-      name: "Taste 2 — Move (hue_move_2)"
+      name: Move (hue_move_2)
       default: []
       selector:
         action:
 
-    # --- Taste 3 (_3) ---
     light_3:
-      name: "Taste 3 — Auswahl Licht / Gruppe"
+      name: Licht 3
       default: []
       selector:
         entity:
           domain: light
     t3_warm:
-      name: "Taste 3 — Warm (K)"
+      name: Warm (K) 3
       default: 2200
       selector:
         number:
@@ -194,7 +191,7 @@ blueprint:
           unit_of_measurement: "K"
           mode: slider
     t3_neutral:
-      name: "Taste 3 — Neutral (K)"
+      name: Neutral (K) 3
       default: 3000
       selector:
         number:
@@ -204,7 +201,7 @@ blueprint:
           unit_of_measurement: "K"
           mode: slider
     t3_cold:
-      name: "Taste 3 — Kalt (K)"
+      name: Kalt (K) 3
       default: 4500
       selector:
         number:
@@ -214,55 +211,54 @@ blueprint:
           unit_of_measurement: "K"
           mode: slider
     t3_s1:
-      name: "Taste 3 — S1 (recall_1_3)"
+      name: S1 (recall_1_3)
       default: []
       selector:
         action:
     t3_s2:
-      name: "Taste 3 — S2 (recall_2_3)"
+      name: S2 (recall_2_3)
       default: []
       selector:
         action:
     t3_s3:
-      name: "Taste 3 — S3 (recall_3_3)"
+      name: S3 (recall_3_3)
       default: []
       selector:
         action:
     t3_s4:
-      name: "Taste 3 — S4 (recall_4_3)"
+      name: S4 (recall_4_3)
       default: []
       selector:
         action:
     t3_s5:
-      name: "Taste 3 — S5 (recall_5_3)"
+      name: S5 (recall_5_3)
       default: []
       selector:
         action:
     t3_s6:
-      name: "Taste 3 — S6 (recall_6_3)"
+      name: S6 (recall_6_3)
       default: []
       selector:
         action:
     t3_s7:
-      name: "Taste 3 — S7 (recall_7_3)"
+      name: S7 (recall_7_3)
       default: []
       selector:
         action:
     t3_move:
-      name: "Taste 3 — Move (hue_move_3)"
+      name: Move (hue_move_3)
       default: []
       selector:
         action:
 
-    # --- Taste 4 (_4) ---
     light_4:
-      name: "Taste 4 — Auswahl Licht / Gruppe"
+      name: Licht 4
       default: []
       selector:
         entity:
           domain: light
     t4_warm:
-      name: "Taste 4 — Warm (K)"
+      name: Warm (K) 4
       default: 2200
       selector:
         number:
@@ -272,7 +268,7 @@ blueprint:
           unit_of_measurement: "K"
           mode: slider
     t4_neutral:
-      name: "Taste 4 — Neutral (K)"
+      name: Neutral (K) 4
       default: 3000
       selector:
         number:
@@ -282,7 +278,7 @@ blueprint:
           unit_of_measurement: "K"
           mode: slider
     t4_cold:
-      name: "Taste 4 — Kalt (K)"
+      name: Kalt (K) 4
       default: 4500
       selector:
         number:
@@ -292,42 +288,42 @@ blueprint:
           unit_of_measurement: "K"
           mode: slider
     t4_s1:
-      name: "Taste 4 — S1 (recall_1_4)"
+      name: S1 (recall_1_4)
       default: []
       selector:
         action:
     t4_s2:
-      name: "Taste 4 — S2 (recall_2_4)"
+      name: S2 (recall_2_4)
       default: []
       selector:
         action:
     t4_s3:
-      name: "Taste 4 — S3 (recall_3_4)"
+      name: S3 (recall_3_4)
       default: []
       selector:
         action:
     t4_s4:
-      name: "Taste 4 — S4 (recall_4_4)"
+      name: S4 (recall_4_4)
       default: []
       selector:
         action:
     t4_s5:
-      name: "Taste 4 — S5 (recall_5_4)"
+      name: S5 (recall_5_4)
       default: []
       selector:
         action:
     t4_s6:
-      name: "Taste 4 — S6 (recall_6_4)"
+      name: S6 (recall_6_4)
       default: []
       selector:
         action:
     t4_s7:
-      name: "Taste 4 — S7 (recall_7_4)"
+      name: S7 (recall_7_4)
       default: []
       selector:
         action:
     t4_move:
-      name: "Taste 4 — Move (hue_move_4)"
+      name: Move (hue_move_4)
       default: []
       selector:
         action:
@@ -368,171 +364,4 @@ variables:
     {% elif raw_action.endswith('_3') %}3
     {% elif raw_action.endswith('_4') %}4
     {% else %}none{% endif %}
-  clean_action: "{{ raw_action | regex_replace('_[1-4]$', '') }}"
-
-  target_light: >-
-    {% if gid == '1' %}{{ l1 }}
-    {% elif gid == '2' %}{{ l2 }}
-    {% elif gid == '3' %}{{ l3 }}
-    {% elif gid == '4' %}{{ l4 }}
-    {% else %}none{% endif %}
-
-  target_kelvin: >-
-    {% if clean_action == 'color_temperature_step_up' %}
-      {% if gid == '1' %}{{ w1 | int(2200) }}
-      {% elif gid == '2' %}{{ w2 | int(2200) }}
-      {% elif gid == '3' %}{{ w3 | int(2200) }}
-      {% elif gid == '4' %}{{ w4 | int(2200) }}
-      {% else %}2200{% endif %}
-    {% elif clean_action == 'color_temperature_move' %}
-      {% if gid == '1' %}{{ n1 | int(3000) }}
-      {% elif gid == '2' %}{{ n2 | int(3000) }}
-      {% elif gid == '3' %}{{ n3 | int(3000) }}
-      {% elif gid == '4' %}{{ n4 | int(3000) }}
-      {% else %}3000{% endif %}
-    {% elif clean_action == 'color_temperature_step_down' %}
-      {% if gid == '1' %}{{ c1 | int(4500) }}
-      {% elif gid == '2' %}{{ c2 | int(4500) }}
-      {% elif gid == '3' %}{{ c3 | int(4500) }}
-      {% elif gid == '4' %}{{ c4 | int(4500) }}
-      {% else %}4500{% endif %}
-    {% else %}
-      3000
-    {% endif %}
-
-conditions:
-  - condition: template
-    value_template: >-
-      {{ clean_action != ''
-         and gid in ['1', '2', '3', '4']
-         and target_light not in ['', 'none', [], none] }}
-
-actions:
-  - choose:
-      # Ein / Aus / Toggle
-      - conditions: ["{{ clean_action == 'on' }}"]
-        sequence:
-          - action: light.turn_on
-            target:
-              entity_id: "{{ target_light }}"
-
-      - conditions: ["{{ clean_action == 'off' }}"]
-        sequence:
-          - action: light.turn_off
-            target:
-              entity_id: "{{ target_light }}"
-
-      - conditions: ["{{ clean_action == 'toggle' }}"]
-        sequence:
-          - action: light.toggle
-            target:
-              entity_id: "{{ target_light }}"
-
-      # Dimmen heller / dunkler
-      - conditions: ["{{ clean_action in ['brightness_step_up', 'brightness_move_up', 'brightness_step_down', 'brightness_move_down'] }}"]
-        sequence:
-          - action: light.turn_on
-            target:
-              entity_id: "{{ target_light }}"
-            data:
-              brightness_step_pct: >-
-                {% if 'action_step_size' in payload %}
-                  {% set step = ((payload.get('action_step_size') | float(38)) / 254.0 * 100.0) | round(0) | int %}
-                {% else %}
-                  {% set step = dim_step_default | int(15) %}
-                {% endif %}
-                {% set step = step if step > 0 else 15 %}
-                {{ step if 'up' in clean_action else -step }}
-
-      # Farbtemperatur: step_up = Warm, move = Neutral, step_down = Kalt
-      - conditions: ["{{ clean_action in ['color_temperature_step_up', 'color_temperature_move', 'color_temperature_step_down'] }}"]
-        sequence:
-          - action: light.turn_on
-            target:
-              entity_id: "{{ target_light }}"
-            data:
-              kelvin: "{{ target_kelvin }}"
-
-      # Taste 1: S1..S7 und Move
-      - conditions: ["{{ gid == '1' }}"]
-        sequence:
-          - choose:
-              - conditions: ["{{ clean_action == 'recall_1' }}"]
-                sequence: !input t1_s1
-              - conditions: ["{{ clean_action == 'recall_2' }}"]
-                sequence: !input t1_s2
-              - conditions: ["{{ clean_action == 'recall_3' }}"]
-                sequence: !input t1_s3
-              - conditions: ["{{ clean_action == 'recall_4' }}"]
-                sequence: !input t1_s4
-              - conditions: ["{{ clean_action == 'recall_5' }}"]
-                sequence: !input t1_s5
-              - conditions: ["{{ clean_action == 'recall_6' }}"]
-                sequence: !input t1_s6
-              - conditions: ["{{ clean_action == 'recall_7' }}"]
-                sequence: !input t1_s7
-              - conditions: ["{{ clean_action == 'hue_move' }}"]
-                sequence: !input t1_move
-
-      # Taste 2: S1..S7 und Move
-      - conditions: ["{{ gid == '2' }}"]
-        sequence:
-          - choose:
-              - conditions: ["{{ clean_action == 'recall_1' }}"]
-                sequence: !input t2_s1
-              - conditions: ["{{ clean_action == 'recall_2' }}"]
-                sequence: !input t2_s2
-              - conditions: ["{{ clean_action == 'recall_3' }}"]
-                sequence: !input t2_s3
-              - conditions: ["{{ clean_action == 'recall_4' }}"]
-                sequence: !input t2_s4
-              - conditions: ["{{ clean_action == 'recall_5' }}"]
-                sequence: !input t2_s5
-              - conditions: ["{{ clean_action == 'recall_6' }}"]
-                sequence: !input t2_s6
-              - conditions: ["{{ clean_action == 'recall_7' }}"]
-                sequence: !input t2_s7
-              - conditions: ["{{ clean_action == 'hue_move' }}"]
-                sequence: !input t2_move
-
-      # Taste 3: S1..S7 und Move
-      - conditions: ["{{ gid == '3' }}"]
-        sequence:
-          - choose:
-              - conditions: ["{{ clean_action == 'recall_1' }}"]
-                sequence: !input t3_s1
-              - conditions: ["{{ clean_action == 'recall_2' }}"]
-                sequence: !input t3_s2
-              - conditions: ["{{ clean_action == 'recall_3' }}"]
-                sequence: !input t3_s3
-              - conditions: ["{{ clean_action == 'recall_4' }}"]
-                sequence: !input t3_s4
-              - conditions: ["{{ clean_action == 'recall_5' }}"]
-                sequence: !input t3_s5
-              - conditions: ["{{ clean_action == 'recall_6' }}"]
-                sequence: !input t3_s6
-              - conditions: ["{{ clean_action == 'recall_7' }}"]
-                sequence: !input t3_s7
-              - conditions: ["{{ clean_action == 'hue_move' }}"]
-                sequence: !input t3_move
-
-      # Taste 4: S1..S7 und Move
-      - conditions: ["{{ gid == '4' }}"]
-        sequence:
-          - choose:
-              - conditions: ["{{ clean_action == 'recall_1' }}"]
-                sequence: !input t4_s1
-              - conditions: ["{{ clean_action == 'recall_2' }}"]
-                sequence: !input t4_s2
-              - conditions: ["{{ clean_action == 'recall_3' }}"]
-                sequence: !input t4_s3
-              - conditions: ["{{ clean_action == 'recall_4' }}"]
-                sequence: !input t4_s4
-              - conditions: ["{{ clean_action == 'recall_5' }}"]
-                sequence: !input t4_s5
-              - conditions: ["{{ clean_action == 'recall_6' }}"]
-                sequence: !input t4_s6
-              - conditions: ["{{ clean_action == 'recall_7' }}"]
-                sequence: !input t4_s7
-              - conditions: ["{{ clean_action == 'hue_move' }}"]
-                sequence: !input t4_move
+  clean_action: "{{ raw
