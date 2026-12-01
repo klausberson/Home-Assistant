@@ -5,12 +5,13 @@ blueprint:
   input:
     mqtt_topic:
       name: Zigbee2MQTT Haupt-Topic der Fernbedienung
-      description: Ohne /action am Ende (z. B. zigbee2mqtt/paulmann_fb)
+      description: Haupt-Topic ohne /action (z. B. zigbee2mqtt/paulmann_fb)
       default: zigbee2mqtt/paulmann_fb
       selector:
         text:
     light_1:
       name: Licht / Gruppe 1
+      default: []
       selector:
         entity:
           domain: light
@@ -45,34 +46,44 @@ variables:
   l2: !input light_2
   l3: !input light_3
   l4: !input light_4
-  payload: "{{ trigger.payload_json if trigger.payload_json is defined else {} }}"
-  raw_action: "{{ payload.get('action', '') }}"
-  # Ermittelt die Gruppe entweder aus action_group oder aus dem Suffix (_1 bis _4)
+  payload: "{{ trigger.payload_json if trigger.payload_json is defined and trigger.payload_json is mapping else {} }}"
+  raw_action: "{{ payload.get('action', '') | string }}"
+  raw_group: "{{ payload.get('action_group', '') | string }}"
   group_id: >-
-    {% if payload.get('action_group') is not none %}
-      {{ payload.get('action_group') | string }}
+    {% if raw_group in ['1', '2', '3', '4'] %}
+      {{ raw_group }}
     {% elif raw_action.endswith('_1') %}
-      1
+      {{ '1' }}
     {% elif raw_action.endswith('_2') %}
-      2
+      {{ '2' }}
     {% elif raw_action.endswith('_3') %}
-      3
+      {{ '3' }}
     {% elif raw_action.endswith('_4') %}
-      4
+      {{ '4' }}
     {% else %}
-      1
+      {{ '' }}
     {% endif %}
-  # Bereinigt die Action vom Suffix (_1.._4), damit unten jede Aktion nur 1x steht
-  clean_action: >-
-    {{ raw_action | regex_replace('_[1-4]$', '') }}
-  # Zentrale Zuordnung: Hier wird einmalig das Ziel-Licht bestimmt
+  clean_action: "{{ raw_action | regex_replace('_[1-4]$', '') }}"
   target_light: >-
-    {% set map = {'1': l1, '2': l2, '3': l3, '4': l4} %}
-    {{ map.get(group_id, l1) }}
+    {% set gid = group_id | string %}
+    {% if gid == '1' %}
+      {{ l1 }}
+    {% elif gid == '2' %}
+      {{ l2 }}
+    {% elif gid == '3' %}
+      {{ l3 }}
+    {% elif gid == '4' %}
+      {{ l4 }}
+    {% else %}
+      {{ '' }}
+    {% endif %}
 
 conditions:
   - condition: template
-    value_template: "{{ clean_action != '' and target_light not in ['', 'none', [], none] }}"
+    value_template: >-
+      {{ (group_id | string) in ['1', '2', '3', '4']
+         and clean_action != ''
+         and target_light not in ['', 'none', [], none] }}
 
 actions:
   - choose:
