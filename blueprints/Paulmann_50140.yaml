@@ -1,6 +1,6 @@
 blueprint:
   name: Paulmann 501.40 (4-Gruppen Fernbedienung)
-  description: Steuert bis zu 4 Lampen oder Lampengruppen über eine zentrale Zuordnung für die Paulmann 501.40 (Zigbee2MQTT).
+  description: Steuert bis zu 4 Lampen oder Lampengruppen über eine zentrale Zuordnung und erlaubt das freie Konfigurieren der Recall-Tasten, weiterer Aktionen und Schrittweiten.
   domain: automation
   input:
     mqtt_topic:
@@ -34,6 +34,137 @@ blueprint:
         entity:
           domain: light
 
+    dim_step_pct:
+      name: Standard-Dimmschritt (%)
+      description: Greift, wenn im Payload kein eigenes action_step_size enthalten ist.
+      default: 15
+      selector:
+        number:
+          min: 1
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+
+    kelvin_step:
+      name: Farbtemperatur-Schritt (Kelvin)
+      description: Fallback-Schrittweite in Kelvin für Farbtemperatur-Aktionen.
+      default: 400
+      selector:
+        number:
+          min: 50
+          max: 2000
+          unit_of_measurement: "K"
+          mode: slider
+
+    hue_move_deg:
+      name: Farbkreis-Schrittwinkel bei hue_move (Grad)
+      description: Winkeländerung pro hue_move-Event (Vorzeichen richtet sich nach action_rate).
+      default: 30
+      selector:
+        number:
+          min: 5
+          max: 180
+          unit_of_measurement: "°"
+          mode: slider
+
+    recall_1_action:
+      name: Recall 1 Aktion (recall_1_1..4)
+      description: Eigene Aktionen für Recall 1 (z. B. light.turn_on oder scene.turn_on).
+      default:
+        - action: light.turn_on
+          target:
+            entity_id: "{{ target_light }}"
+          data:
+            brightness_pct: 100
+            kelvin: 3000
+      selector:
+        action:
+
+    recall_2_action:
+      name: Recall 2 Aktion (recall_2_1..4)
+      description: Eigene Aktionen für Recall 2.
+      default:
+        - action: light.turn_on
+          target:
+            entity_id: "{{ target_light }}"
+          data:
+            brightness_pct: 60
+            kelvin: 2700
+      selector:
+        action:
+
+    recall_3_action:
+      name: Recall 3 Aktion (recall_3_1..4)
+      description: Eigene Aktionen für Recall 3.
+      default:
+        - action: light.turn_on
+          target:
+            entity_id: "{{ target_light }}"
+          data:
+            brightness_pct: 80
+            hs_color: [0, 100]
+      selector:
+        action:
+
+    recall_4_action:
+      name: Recall 4 Aktion (recall_4_1..4)
+      description: Eigene Aktionen für Recall 4.
+      default:
+        - action: light.turn_on
+          target:
+            entity_id: "{{ target_light }}"
+          data:
+            brightness_pct: 80
+            hs_color: [120, 100]
+      selector:
+        action:
+
+    recall_5_action:
+      name: Recall 5 Aktion (recall_5_1..4)
+      description: Eigene Aktionen für Recall 5.
+      default:
+        - action: light.turn_on
+          target:
+            entity_id: "{{ target_light }}"
+          data:
+            brightness_pct: 80
+            hs_color: [240, 100]
+      selector:
+        action:
+
+    recall_6_action:
+      name: Recall 6 Aktion (recall_6_1..4)
+      description: Eigene Aktionen für Recall 6.
+      default:
+        - action: light.turn_on
+          target:
+            entity_id: "{{ target_light }}"
+          data:
+            brightness_pct: 40
+            hs_color: [35, 85]
+      selector:
+        action:
+
+    recall_7_action:
+      name: Recall 7 Aktion (recall_7_1..4)
+      description: Eigene Aktionen für Recall 7.
+      default:
+        - action: light.turn_on
+          target:
+            entity_id: "{{ target_light }}"
+          data:
+            brightness_pct: 15
+            kelvin: 2200
+      selector:
+        action:
+
+    extra_actions:
+      name: Zusätzliche / Sonder-Aktionen (optional)
+      description: Greift bei weiteren Aktionen wie store, add, remove, remove_all oder color_loop_set (raw_action und clean_action stehen in Variablen bereit).
+      default: []
+      selector:
+        action:
+
 mode: queued
 max: 10
 
@@ -47,6 +178,9 @@ variables:
   l2: !input light_2
   l3: !input light_3
   l4: !input light_4
+  dim_step_default: !input dim_step_pct
+  kelvin_step_val: !input kelvin_step
+  hue_step_val: !input hue_move_deg
   payload: "{{ trigger.payload_json if trigger.payload_json is defined and trigger.payload_json is mapping else {} }}"
   raw_action: "{{ payload.get('action', '') | string }}"
   group_id: >-
@@ -103,9 +237,29 @@ actions:
 
       - conditions:
           - condition: template
-            value_template: "{{ clean_action == 'stop_move_step' }}"
+            value_template: "{{ clean_action == 'toggle' }}"
+        sequence:
+          - action: light.toggle
+            target:
+              entity_id: "{{ target_light }}"
+
+      - conditions:
+          - condition: template
+            value_template: "{{ clean_action in ['stop_move_step', 'brightness_stop', 'color_temperature_move_stop', 'hue_stop'] }}"
         sequence:
           - stop: Move/Step beendet
+
+      - conditions:
+          - condition: template
+            value_template: "{{ clean_action == 'brightness_move_to_level' }}"
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: "{{ target_light }}"
+            data:
+              brightness_pct: >-
+                {% set lvl = payload.get('action_brightness', payload.get('action_level', 128)) | float(128) %}
+                {{ ((lvl / 254.0) * 100.0) | round(0) | int }}
 
       - conditions:
           - condition: template
@@ -116,7 +270,11 @@ actions:
               entity_id: "{{ target_light }}"
             data:
               brightness_step_pct: >-
-                {% set step = ((payload.get('action_step_size', 38) | float(38)) / 254.0 * 100.0) | round(0) | int %}
+                {% if 'action_step_size' in payload %}
+                  {% set step = ((payload.get('action_step_size') | float(38)) / 254.0 * 100.0) | round(0) | int %}
+                {% else %}
+                  {% set step = dim_step_default | int(15) %}
+                {% endif %}
                 {% set step = step if step > 0 else 15 %}
                 {{ step if 'up' in clean_action else -step }}
 
@@ -134,18 +292,24 @@ actions:
                   {{ (1000000 / mired) | round(0) | int }}
                 {% else %}
                   {% set delta_mired = payload.get('action_color_temperature_delta') | float(0) %}
-                  {% if delta_mired == 0 %}
-                    {% set delta_mired = -37 if 'up' in clean_action else 37 %}
+                  {% if delta_mired != 0 %}
+                    {% set cur_k = state_attr(target_light, 'color_temp_kelvin') | float(3000) %}
+                    {% set cur_mired = 1000000 / cur_k %}
+                    {% set new_mired = [ [cur_mired + delta_mired, 150] | max, 500 ] | min %}
+                    {{ (1000000 / new_mired) | round(0) | int }}
+                  {% else %}
+                    {% set k_step = kelvin_step_val | float(400) %}
+                    {% set cur_k = state_attr(target_light, 'color_temp_kelvin') | float(3000) %}
+                    {% set min_k = state_attr(target_light, 'min_color_temp_kelvin') | float(2000) %}
+                    {% set max_k = state_attr(target_light, 'max_color_temp_kelvin') | float(6500) %}
+                    {% set next_k = (cur_k + k_step) if 'up' in clean_action else (cur_k - k_step) %}
+                    {{ [ [next_k, min_k] | max, max_k ] | min | round(0) | int }}
                   {% endif %}
-                  {% set cur_k = state_attr(target_light, 'color_temp_kelvin') | float(3000) %}
-                  {% set cur_mired = 1000000 / cur_k %}
-                  {% set new_mired = [ [cur_mired + delta_mired, 150] | max, 500 ] | min %}
-                  {{ (1000000 / new_mired) | round(0) | int }}
                 {% endif %}
 
       - conditions:
           - condition: template
-            value_template: "{{ clean_action in ['move_to_hue_and_saturation', 'enhanced_move_to_hue_and_saturation', 'move_to_saturation', 'hue_move'] }}"
+            value_template: "{{ clean_action in ['move_to_hue_and_saturation', 'enhanced_move_to_hue_and_saturation', 'move_to_saturation', 'hue_move', 'color_move'] }}"
         sequence:
           - action: light.turn_on
             target:
@@ -155,9 +319,10 @@ actions:
                 - >-
                   {% set cur_hs = state_attr(target_light, 'hs_color') %}
                   {% set cur_h = (cur_hs[0] | float(0)) if cur_hs is sequence and cur_hs | length > 0 else 0.0 %}
-                  {% if clean_action == 'hue_move' %}
+                  {% if clean_action in ['hue_move', 'color_move'] %}
                     {% set rate = payload.get('action_rate', 28) | float(28) %}
-                    {% set delta_h = 30.0 if rate >= 0 else -30.0 %}
+                    {% set step_deg = hue_step_val | float(30) %}
+                    {% set delta_h = step_deg if rate >= 0 else -step_deg %}
                     {{ ((cur_h + delta_h) % 360) | round(0) | int }}
                   {% elif 'action_hue' in payload %}
                     {{ (((payload.get('action_hue', 0) | float(0)) / 254.0) * 360.0) | round(0) | int }}
@@ -175,82 +340,40 @@ actions:
 
       - conditions:
           - condition: template
-            value_template: "{{ clean_action in ['recall_1', 'recall_2', 'recall_3', 'recall_4', 'recall_5', 'recall_6', 'recall_7'] }}"
-        sequence:
-          - choose:
-              - conditions:
-                  - condition: template
-                    value_template: "{{ clean_action == 'recall_1' }}"
-                sequence:
-                  - action: light.turn_on
-                    target:
-                      entity_id: "{{ target_light }}"
-                    data:
-                      brightness_pct: 100
-                      kelvin: 3000
+            value_template: "{{ clean_action == 'recall_1' }}"
+        sequence: !input recall_1_action
 
-              - conditions:
-                  - condition: template
-                    value_template: "{{ clean_action == 'recall_2' }}"
-                sequence:
-                  - action: light.turn_on
-                    target:
-                      entity_id: "{{ target_light }}"
-                    data:
-                      brightness_pct: 60
-                      kelvin: 2700
+      - conditions:
+          - condition: template
+            value_template: "{{ clean_action == 'recall_2' }}"
+        sequence: !input recall_2_action
 
-              - conditions:
-                  - condition: template
-                    value_template: "{{ clean_action == 'recall_3' }}"
-                sequence:
-                  - action: light.turn_on
-                    target:
-                      entity_id: "{{ target_light }}"
-                    data:
-                      brightness_pct: 80
-                      hs_color: [0, 100]
+      - conditions:
+          - condition: template
+            value_template: "{{ clean_action == 'recall_3' }}"
+        sequence: !input recall_3_action
 
-              - conditions:
-                  - condition: template
-                    value_template: "{{ clean_action == 'recall_4' }}"
-                sequence:
-                  - action: light.turn_on
-                    target:
-                      entity_id: "{{ target_light }}"
-                    data:
-                      brightness_pct: 80
-                      hs_color: [120, 100]
+      - conditions:
+          - condition: template
+            value_template: "{{ clean_action == 'recall_4' }}"
+        sequence: !input recall_4_action
 
-              - conditions:
-                  - condition: template
-                    value_template: "{{ clean_action == 'recall_5' }}"
-                sequence:
-                  - action: light.turn_on
-                    target:
-                      entity_id: "{{ target_light }}"
-                    data:
-                      brightness_pct: 80
-                      hs_color: [240, 100]
+      - conditions:
+          - condition: template
+            value_template: "{{ clean_action == 'recall_5' }}"
+        sequence: !input recall_5_action
 
-              - conditions:
-                  - condition: template
-                    value_template: "{{ clean_action == 'recall_6' }}"
-                sequence:
-                  - action: light.turn_on
-                    target:
-                      entity_id: "{{ target_light }}"
-                    data:
-                      brightness_pct: 40
-                      hs_color: [35, 85]
+      - conditions:
+          - condition: template
+            value_template: "{{ clean_action == 'recall_6' }}"
+        sequence: !input recall_6_action
 
-              - conditions:
-                  - condition: template
-                    value_template: "{{ clean_action == 'recall_7' }}"
-                sequence:
-                  - action: light.turn_on
-                    target:
-                      entity_id: "{{ target_light }}"
-                    data:
-                      brightness_pct: 15
-                      kelvin: 2200
+      - conditions:
+          - condition: template
+            value_template: "{{ clean_action == 'recall_7' }}"
+        sequence: !input recall_7_action
+
+      - conditions:
+          - condition: template
+            value_template: "{{ clean_action in ['color_loop_set', 'store', 'add', 'remove', 'remove_all'] }}"
+        sequence: !input extra_actions
