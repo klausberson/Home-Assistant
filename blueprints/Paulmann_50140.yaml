@@ -2,7 +2,7 @@ blueprint:
   name: Paulmann 501.40
   description: >
     Steuert Lichter bzw. Lichtgruppen in Abhängigkeit der Tasten der Paulmann 501.40 die per Zigbee2Mqtt eingebunden ist.
-    Version: 1.0.2 — Fix Gruppen-Bedingung und Licht-Ziel
+    Version: 1.0.3 — Fix MQTT-Trigger und Payload-Auswertung
   domain: automation
   input:
     mqtt_topic:
@@ -350,7 +350,6 @@ max: 10
 triggers:
   - trigger: mqtt
     topic: !input mqtt_topic
-    value_template: "{{ value_json.action | default('') }}"
 
 variables:
   l1_raw: !input light_1
