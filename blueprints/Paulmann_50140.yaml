@@ -2,6 +2,7 @@ blueprint:
   name: Paulmann 501.40
   description: >
     Steuert Lichter bzw. Lichtgruppen in Abhängigkeit der Tasten der Paulmann 501.40 die per Zigbee2Mqtt eingebunden ist.
+    Version: 1.0.8 — Sauberer MQTT-Trigger und Ziel-Auswertung
   domain: automation
   input:
     mqtt_topic:
@@ -56,42 +57,42 @@ blueprint:
           unit_of_measurement: "K"
           mode: slider
     t1_s1:
-      name: S1 (1)
+      name: S1 (recall_1_1)
       default: []
       selector:
         action:
     t1_s2:
-      name: S2 (1)
+      name: S2 (recall_2_1)
       default: []
       selector:
         action:
     t1_s3:
-      name: S3 (1)
+      name: S3 (recall_3_1)
       default: []
       selector:
         action:
     t1_s4:
-      name: S4 (1)
+      name: S4 (recall_4_1)
       default: []
       selector:
         action:
     t1_s5:
-      name: S5 (1)
+      name: S5 (recall_5_1)
       default: []
       selector:
         action:
     t1_s6:
-      name: S6 (1)
+      name: S6 (recall_6_1)
       default: []
       selector:
         action:
     t1_s7:
-      name: S7 (1)
+      name: S7 (recall_7_1)
       default: []
       selector:
         action:
     t1_move:
-      name: Move (1)
+      name: Move (hue_move_1)
       default: []
       selector:
         action:
@@ -133,42 +134,42 @@ blueprint:
           unit_of_measurement: "K"
           mode: slider
     t2_s1:
-      name: S1 (2)
+      name: S1 (recall_1_2)
       default: []
       selector:
         action:
     t2_s2:
-      name: S2 (2)
+      name: S2 (recall_2_2)
       default: []
       selector:
         action:
     t2_s3:
-      name: S3 (2)
+      name: S3 (recall_3_2)
       default: []
       selector:
         action:
     t2_s4:
-      name: S4 (2)
+      name: S4 (recall_4_2)
       default: []
       selector:
         action:
     t2_s5:
-      name: S5 (2)
+      name: S5 (recall_5_2)
       default: []
       selector:
         action:
     t2_s6:
-      name: S6 (2)
+      name: S6 (recall_6_2)
       default: []
       selector:
         action:
     t2_s7:
-      name: S7 (2)
+      name: S7 (recall_7_2)
       default: []
       selector:
         action:
     t2_move:
-      name: Move (2)
+      name: Move (hue_move_2)
       default: []
       selector:
         action:
@@ -210,42 +211,42 @@ blueprint:
           unit_of_measurement: "K"
           mode: slider
     t3_s1:
-      name: S1 (3)
+      name: S1 (recall_1_3)
       default: []
       selector:
         action:
     t3_s2:
-      name: S2 (3)
+      name: S2 (recall_2_3)
       default: []
       selector:
         action:
     t3_s3:
-      name: S3 (3)
+      name: S3 (recall_3_3)
       default: []
       selector:
         action:
     t3_s4:
-      name: S4 (3)
+      name: S4 (recall_4_3)
       default: []
       selector:
         action:
     t3_s5:
-      name: S5 (3)
+      name: S5 (recall_5_3)
       default: []
       selector:
         action:
     t3_s6:
-      name: S6 (3)
+      name: S6 (recall_6_3)
       default: []
       selector:
         action:
     t3_s7:
-      name: S7 (3)
+      name: S7 (recall_7_3)
       default: []
       selector:
         action:
     t3_move:
-      name: Move (3)
+      name: Move (hue_move_3)
       default: []
       selector:
         action:
@@ -287,42 +288,42 @@ blueprint:
           unit_of_measurement: "K"
           mode: slider
     t4_s1:
-      name: S1 (4)
+      name: S1 (recall_1_4)
       default: []
       selector:
         action:
     t4_s2:
-      name: S2 (4)
+      name: S2 (recall_2_4)
       default: []
       selector:
         action:
     t4_s3:
-      name: S3 (4)
+      name: S3 (recall_3_4)
       default: []
       selector:
         action:
     t4_s4:
-      name: S4 (4)
+      name: S4 (recall_4_4)
       default: []
       selector:
         action:
     t4_s5:
-      name: S5 (4)
+      name: S5 (recall_5_4)
       default: []
       selector:
         action:
     t4_s6:
-      name: S6 (4)
+      name: S6 (recall_6_4)
       default: []
       selector:
         action:
     t4_s7:
-      name: S7 (4)
+      name: S7 (recall_7_4)
       default: []
       selector:
         action:
     t4_move:
-      name: Move (4)
+      name: Move (hue_move_4)
       default: []
       selector:
         action:
@@ -335,10 +336,10 @@ triggers:
     topic: !input mqtt_topic
 
 variables:
-  l1: !input light_1
-  l2: !input light_2
-  l3: !input light_3
-  l4: !input light_4
+  l1_raw: !input light_1
+  l2_raw: !input light_2
+  l3_raw: !input light_3
+  l4_raw: !input light_4
 
   w1: !input t1_warm
   n1: !input t1_neutral
@@ -365,11 +366,14 @@ variables:
   clean_action: "{{ raw_action | regex_replace('_[1-4]$', '') }}"
 
   target_light: >-
-    {% if gid == '1' %}{{ l1 }}
-    {% elif gid == '2' %}{{ l2 }}
-    {% elif gid == '3' %}{{ l3 }}
-    {% elif gid == '4' %}{{ l4 }}
-    {% else %}none{% endif %}
+    {% set chosen = l1_raw if gid == '1' else (l2_raw if gid == '2' else (l3_raw if gid == '3' else (l4_raw if gid == '4' else ''))) %}
+    {% if chosen is string %}
+      {{ chosen }}
+    {% elif chosen is sequence and (chosen | length > 0) %}
+      {{ chosen[0] }}
+    {% else %}
+      none
+    {% endif %}
 
   target_kelvin: >-
     {% if clean_action == 'color_temperature_step_up' %}
@@ -398,7 +402,7 @@ conditions:
   - condition: template
     value_template: >-
       {{ clean_action != ''
-         and gid in ['1', '2', '3', '4']
+         and (gid | string) in ['1', '2', '3', '4']
          and (target_light | string) not in ['', 'none', '[]', 'None'] }}
 
 actions:
@@ -444,7 +448,7 @@ actions:
             data:
               kelvin: "{{ target_kelvin }}"
 
-      - conditions: ["{{ gid == '1' }}"]
+      - conditions: ["{{ (gid | string) == '1' }}"]
         sequence:
           - choose:
               - conditions: ["{{ clean_action == 'recall_1' }}"]
@@ -464,7 +468,7 @@ actions:
               - conditions: ["{{ clean_action == 'hue_move' }}"]
                 sequence: !input t1_move
 
-      - conditions: ["{{ gid == '2' }}"]
+      - conditions: ["{{ (gid | string) == '2' }}"]
         sequence:
           - choose:
               - conditions: ["{{ clean_action == 'recall_1' }}"]
@@ -484,7 +488,7 @@ actions:
               - conditions: ["{{ clean_action == 'hue_move' }}"]
                 sequence: !input t2_move
 
-      - conditions: ["{{ gid == '3' }}"]
+      - conditions: ["{{ (gid | string) == '3' }}"]
         sequence:
           - choose:
               - conditions: ["{{ clean_action == 'recall_1' }}"]
@@ -504,7 +508,7 @@ actions:
               - conditions: ["{{ clean_action == 'hue_move' }}"]
                 sequence: !input t3_move
 
-      - conditions: ["{{ gid == '4' }}"]
+      - conditions: ["{{ (gid | string) == '4' }}"]
         sequence:
           - choose:
               - conditions: ["{{ clean_action == 'recall_1' }}"]
