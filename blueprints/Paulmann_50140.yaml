@@ -364,4 +364,27 @@ variables:
     {% elif raw_action.endswith('_3') %}3
     {% elif raw_action.endswith('_4') %}4
     {% else %}none{% endif %}
-  clean_action: "{{ raw
+  clean_action: "{{ raw_action | regex_replace('_[1-4]\$', '') }}"
+
+  target_light: >-
+    {% if gid == '1' %}{{ l1 }}
+    {% elif gid == '2' %}{{ l2 }}
+    {% elif gid == '3' %}{{ l3 }}
+    {% elif gid == '4' %}{{ l4 }}
+    {% else %}none{% endif %}
+
+  target_kelvin: >-
+    {% if clean_action == 'color_temperature_step_up' %}
+      {% if gid == '1' %}{{ w1 | int(2200) }}
+      {% elif gid == '2' %}{{ w2 | int(2200) }}
+      {% elif gid == '3' %}{{ w3 | int(2200) }}
+      {% elif gid == '4' %}{{ w4 | int(2200) }}
+      {% else %}2200{% endif %}
+    {% elif clean_action == 'color_temperature_move' %}
+      {% if gid == '1' %}{{ n1 | int(3000) }}
+      {% elif gid == '2' %}{{ n2 | int(3000) }}
+      {% elif gid == '3' %}{{ n3 | int(3000) }}
+      {% elif gid == '4' %}{{ n4 | int(3000) }}
+      {% else %}3000{% endif %}
+    {% elif clean_action == 'color_temperature_step_down' %}
+      {%
