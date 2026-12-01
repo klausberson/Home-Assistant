@@ -2,7 +2,7 @@ blueprint:
   name: Paulmann 501.40
   description: >
     Steuert Lichter bzw. Lichtgruppen in Abhängigkeit der Tasten der Paulmann 501.40 die per Zigbee2Mqtt eingebunden ist.
-    Version: 1.0.1 — 20261201-1258: Neue Anordnung der Tasten[cite: 2]
+    Version: 1.0.2 — Fix Gruppen-Bedingung und Licht-Ziel
   domain: automation
   input:
     mqtt_topic:
@@ -353,10 +353,10 @@ triggers:
     value_template: "{{ value_json.action | default('') }}"
 
 variables:
-  l1: !input light_1
-  l2: !input light_2
-  l3: !input light_3
-  l4: !input light_4
+  l1_raw: !input light_1
+  l2_raw: !input light_2
+  l3_raw: !input light_3
+  l4_raw: !input light_4
 
   w1: !input t1_warm
   n1: !input t1_neutral
@@ -373,7 +373,7 @@ variables:
 
   dim_step_default: !input dim_step_pct
   payload: "{{ trigger.payload_json if trigger.payload_json is defined and trigger.payload_json is mapping else {} }}"
-  raw_action: "{{ payload.get('action', '') | string }}"
+  raw_action: "{{ payload.get('action', '') | string | trim }}"
   gid: >-
     {% if raw_action.endswith('_1') %}1
     {% elif raw_action.endswith('_2') %}2
@@ -383,11 +383,14 @@ variables:
   clean_action: "{{ raw_action | regex_replace('_[1-4]$', '') }}"
 
   target_light: >-
-    {% if gid == '1' %}{{ l1 }}
-    {% elif gid == '2' %}{{ l2 }}
-    {% elif gid == '3' %}{{ l3 }}
-    {% elif gid == '4' %}{{ l4 }}
-    {% else %}none{% endif %}
+    {% set chosen = l1_raw if gid == '1' else (l2_raw if gid == '2' else (l3_raw if gid == '3' else (l4_raw if gid == '4' else ''))) %}
+    {% if chosen is string %}
+      {{ chosen }}
+    {% elif chosen is sequence and (chosen | length > 0) %}
+      {{ chosen[0] }}
+    {% else %}
+      none
+    {% endif %}
 
   target_kelvin: >-
     {% if clean_action == 'color_temperature_step_up' %}
@@ -416,8 +419,8 @@ conditions:
   - condition: template
     value_template: >-
       {{ clean_action != ''
-         and gid in ['1', '2', '3', '4']
-         and target_light not in ['', 'none', [], none] }}
+         and (gid | string) in ['1', '2', '3', '4']
+         and (target_light | string) not in ['', 'none', '[]', 'None'] }}
 
 actions:
   - choose:
@@ -462,7 +465,7 @@ actions:
             data:
               kelvin: "{{ target_kelvin }}"
 
-      - conditions: ["{{ gid == '1' }}"]
+      - conditions: ["{{ (gid | string) == '1' }}"]
         sequence:
           - choose:
               - conditions: ["{{ clean_action == 'recall_1' }}"]
@@ -482,7 +485,7 @@ actions:
               - conditions: ["{{ clean_action == 'hue_move' }}"]
                 sequence: !input t1_move
 
-      - conditions: ["{{ gid == '2' }}"]
+      - conditions: ["{{ (gid | string) == '2' }}"]
         sequence:
           - choose:
               - conditions: ["{{ clean_action == 'recall_1' }}"]
@@ -502,7 +505,7 @@ actions:
               - conditions: ["{{ clean_action == 'hue_move' }}"]
                 sequence: !input t2_move
 
-      - conditions: ["{{ gid == '3' }}"]
+      - conditions: ["{{ (gid | string) == '3' }}"]
         sequence:
           - choose:
               - conditions: ["{{ clean_action == 'recall_1' }}"]
@@ -522,7 +525,7 @@ actions:
               - conditions: ["{{ clean_action == 'hue_move' }}"]
                 sequence: !input t3_move
 
-      - conditions: ["{{ gid == '4' }}"]
+      - conditions: ["{{ (gid | string) == '4' }}"]
         sequence:
           - choose:
               - conditions: ["{{ clean_action == 'recall_1' }}"]
